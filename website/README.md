@@ -15,11 +15,16 @@ Run locally: `python3 -m http.server` and open http://localhost:8000.
 
 ## Purpose and content
 
-The site's job is to show that Quavium AI is a real, established company without naming the founders. Sections: hero, "Our view" statement, what we do (four cards), how we work (three principles and three engagement steps), security and confidentiality (four cards), FAQ, closing call to action, footer. Plus `privacy.html` and `terms.html`.
+The site's job is to show that Quavium AI is a real, established company without naming the founders. Plain landing page, no examples, icons or card panels. Sections: hero with a subtle dot grid, belief statement that lights up as you scroll, what we do (four services), how we work (three principles and three engagement steps), security and confidentiality (four points), FAQ, closing call to action, footer. Plus `privacy.html` and `terms.html`.
+
 
 Rules: no names, backgrounds, stats, client logos, testimonials or made-up numbers, and nothing that implies existing clients. Keep copy general rather than spelling out process.
 
-**Book a call** is the only call to action. Until there's a scheduler, every button is a `mailto:hello@quavium.com` link; swap them all (on every page) for the scheduler URL when you have one.
+**Book a call** is the only call to action. Every `[data-book]` button opens a pop-up enquiry form (built in `script.js`, styled under "Book a call pop-up" in `styles.css`) on every page. It asks for first and last name, work email, phone (optional), company, role, website (optional), what they need, field, start date, a description and how they heard about us, plus a consent box.
+
+Where submissions go is set in the `BOOKING` object near the bottom of `script.js`:
+- `ENDPOINT`: a form backend URL (Formspree, Basin, Getform or a Vercel function) that accepts JSON. Until it is set, the form opens a pre-filled email to `hello@quavium.com` instead.
+- `SCHEDULER`: optional Cal.com or Calendly link, offered on the thank-you screen.
 
 Before launch: have the privacy policy and terms reviewed, and add the legal company name and governing law. Add the social share image (`assets/og.png`, 1200×630).
 
