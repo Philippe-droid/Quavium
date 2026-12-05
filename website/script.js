@@ -307,20 +307,12 @@
   dlg.innerHTML = `
     <form class="book__form" novalidate>
       <div class="book__step" data-step="form">
-        <p class="book__lede">A few details help us come to the call prepared.</p>
         <div class="book__grid">
-          <label><span>First name</span><input name="first_name" autocomplete="given-name" required /></label>
-          <label><span>Last name</span><input name="last_name" autocomplete="family-name" required /></label>
+          <label><span>Name</span><input name="name" autocomplete="name" required /></label>
           <label><span>Work email</span><input name="email" type="email" autocomplete="email" required /></label>
-          <label><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel" /></label>
           <label><span>Company</span><input name="company" autocomplete="organization" required /></label>
-          <label><span>Your role</span><input name="role" autocomplete="organization-title" placeholder="e.g. ML lead, Head of research" /></label>
-          <label><span>Company website <em>optional</em></span><input name="website" type="url" inputmode="url" placeholder="https://" /></label>
-          <label><span>What are you looking for?</span><select name="interest" required><option value="">Choose one</option>${opt(["Evaluation tasks", "Expert judgments", "Reference solutions", "Tooling", "A mix of these", "Not sure yet"])}</select></label>
-          <label><span>Field or domain <em>optional</em></span><input name="domain" placeholder="e.g. finance, medicine, software" /></label>
-          <label><span>When do you want to start?</span><select name="timeline" required><option value="">Choose one</option>${opt(["As soon as possible", "Within a month", "In 1 to 3 months", "Just exploring"])}</select></label>
-          <label class="book__wide"><span>What's going on, and why are you reaching out?</span><textarea name="message" rows="4" required placeholder="What your model needs to get better at, what you've tried, and any deadlines."></textarea></label>
-          <label class="book__wide"><span>How did you hear about us? <em>optional</em></span><input name="source" /></label>
+          <label><span>What are you looking for?</span><select name="interest" required><option value="">Choose one</option>${opt(["Evaluation tasks", "Expert judgments", "Reference solutions", "Tooling", "Not sure yet"])}</select></label>
+          <label class="book__wide"><span>A few words about the project</span><textarea name="message" rows="3" required></textarea></label>
         </div>
         <label class="book__check"><input type="checkbox" name="consent" required /><span>I agree that Quavium AI may contact me about this enquiry, as described in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
         <input type="text" name="_gotcha" class="book__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -361,12 +353,12 @@
         const res = await fetch(BOOKING.ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
         if (!res.ok) throw new Error(res.status);
       } else {
-        const labels = { first_name: "First name", last_name: "Last name", email: "Email", phone: "Phone", company: "Company", role: "Role", website: "Website", interest: "Looking for", domain: "Field", timeline: "Start", message: "Details", source: "Heard about us" };
+        const labels = { name: "Name", email: "Email", company: "Company", interest: "Looking for", message: "Details" };
         const body = Object.entries(labels).map(([k, l]) => `${l}: ${data[k] || "-"}`).join("\n");
         location.href = `mailto:${BOOKING.EMAIL}?subject=${encodeURIComponent(`Book a call: ${data.company}`)}&body=${encodeURIComponent(body)}`;
         dlg.querySelector("[data-done-msg]").textContent = "Your email app should open with your details filled in. Press send and we'll reply within one business day.";
       }
-      dlg.querySelector("[data-name]").textContent = `${data.first_name}.`;
+      dlg.querySelector("[data-name]").textContent = `${data.name.trim().split(/\s+/)[0]}.`;
       const s = dlg.querySelector("[data-sched]");
       if (BOOKING.SCHEDULER) { s.href = BOOKING.SCHEDULER; s.hidden = false; }
       stepForm.hidden = true; stepDone.hidden = false;

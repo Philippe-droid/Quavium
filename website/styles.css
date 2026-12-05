@@ -738,6 +738,6 @@ section { position: relative; }
 @media (max-width: 899px) { .hero--plain { padding-bottom: 190px; } }
 
 /* booking form, inline in the closing section */
-.book--inline { position: relative; width: min(760px, 100%); max-height: none; margin: 40px auto 0; text-align: left; border: 1px solid var(--line-2); border-radius: 20px; background: #0b0e0d; overflow: visible; box-shadow: none; animation: none; }
-.book--inline .book__form { padding: 36px 40px; }
+.book--inline { position: relative; width: min(680px, 100%); max-height: none; margin: 40px auto 0; text-align: left; border: 1px solid var(--line-2); border-radius: 20px; background: #0b0e0d; overflow: visible; box-shadow: none; animation: none; }
+.book--inline .book__form { padding: 32px; }
 @media (max-width: 720px) { .book--inline { width: 100%; max-width: 100%; max-height: none; height: auto; border-radius: 16px; border: 1px solid var(--line-2); } .book--inline .book__form { padding: 24px 20px; } }
