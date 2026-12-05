@@ -93,7 +93,8 @@ body.show-ph .ph { outline: 1.5px dashed #ff7ad9 !important; outline-offset: 3px
 /* floating pill nav once scrolled */
 .nav.is-scrolled .nav__inner { width: min(1040px, 100% - 24px); height: 56px; margin-top: 10px; padding: 0 8px 0 20px; background: rgba(15,19,18,.72); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); border-color: var(--line-2); box-shadow: 0 12px 40px -12px rgba(0,0,0,.6); }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -0.02em; color: var(--ink); }
-.logo svg { color: var(--accent); }
+.logo img { display: block; height: 24px; width: auto; }
+.footer .logo img { height: 22px; }
 .logo em { font-style: normal; color: var(--ink-3); font-weight: 400; margin-left: 3px; font-size: .85em; }
 .logo__core { transform-origin: 14px 14px; animation: pulse 3s ease-in-out infinite; }
 @keyframes pulse { 50% { transform: scale(.7); } }
