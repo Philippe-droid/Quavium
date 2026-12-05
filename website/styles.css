@@ -237,7 +237,7 @@ section { position: relative; }
 .section-head h2, .contact h2, .careers h2, .final h2 { font-size: clamp(34px, 4.6vw, 60px); letter-spacing: -0.035em; line-height: 1.02; }
 .lede { color: var(--ink-2); font-size: 18px; max-width: 620px; }
 .services, .process, .quality, .about, .contact, .faq, .careers { padding: 110px 0; }
-.services, .quality, .contact { border-top: 1px solid var(--line); }
+.services, .process, .quality, .faq, .final, .contact { border-top: 1px solid var(--line); }
 
 .card {
   position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
