@@ -667,7 +667,7 @@ section { position: relative; }
 
 /* ---------- 2026-12-05 (b): plain landing page ---------- */
 .hero--plain { padding: 150px 0 150px; min-height: 86vh; display: flex; align-items: center; }
-.hero--plain .hero__inner { width: 100%; }
+.hero--plain .hero__inner { width: min(var(--container), 100% - 48px); }
 .hero--plain .hero__ctas { margin-top: 40px; }
 .statement { border-top: 1px solid var(--line); }
 .plain { padding: 120px 0; border-top: 1px solid var(--line); }
@@ -735,3 +735,10 @@ html.book-open { overflow: hidden; }
 .book input:not([type=checkbox]), .book select { height: 46px; padding-top: 0; padding-bottom: 0; line-height: 46px; }
 .book label > span em { margin-left: 6px; }
 .book__step[hidden], .book [hidden] { display: none !important; }
+/* hero: left-aligned so the flowing field and its reviews sit to the right of the copy */
+.hero--plain .hero__inner { text-align: left; align-items: flex-start; }
+.hero--plain .hero__title { max-width: 900px; }
+.hero--plain .hero__sub { max-width: 540px; }
+.hero--plain .hero__ctas { justify-content: flex-start; }
+.hero--plain .hero__glow { left: 0; top: -30%; transform: none; width: 900px; height: 700px; opacity: .7; }
+.hero--plain .hero__grid { opacity: 1; }

@@ -79,58 +79,98 @@
   }, { threshold: 0.6 });
   $$("[data-count]").forEach((el) => countObs.observe(el));
 
-  /* ---------- hero grid canvas: dots that light up near the cursor, with drifting "label boxes" ---------- */
+  /* ---------- hero: a field of drifting marks (model outputs) flowing left; every few
+     seconds one is "reviewed" by a green ring with a short verdict. The cursor carries a
+     soft light that brightens and tints the marks it passes over. ---------- */
   const cv = $(".hero__grid");
   if (cv) {
     const ctx = cv.getContext("2d");
-    let w, h, dpr, mx = -999, my = -999, boxes = [];
-    const gap = 28;
-    const size = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
+    const VERDICTS = ["✓ pass", "✗ fails step 3", "preferred: B", "rubric 4 / 5", "needs revision", "✓ verified"];
+    const LIGHT = 180; // cursor light radius (px)
+    let w = 0, h = 0, marks = [], reviews = [], frame = 0, visible = true, vi = 0;
+    let mx = -999, my = -999, lx = -999, ly = -999, glow = 0;
+
+    const build = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
       w = cv.clientWidth; h = cv.clientHeight;
       cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round((w * h) / 5200);
+      marks = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, len: 6 + Math.random() * 22, v: 0.08 + Math.random() * 0.18, lit: 0 }));
+      reviews = [];
     };
-    const spawn = () => {
-      const bw = (2 + Math.random() * 4) * gap, bh = (2 + Math.random() * 3) * gap;
-      const side = Math.random() < 0.5 ? Math.random() * (w * 0.22) : w * 0.78 + Math.random() * (w * 0.22 - bw);
-      boxes.push({ x: Math.round(side / gap) * gap, y: Math.round((Math.random() * (h * 0.55)) / gap) * gap + gap * 2, w: bw, h: bh, t: 0, life: 260 + Math.random() * 160, label: ["✓ pass", "preferred: A", "rubric 4/5", "✗ step 3", "verified", "needs review"][Math.floor(Math.random() * 6)] });
+    // dim on the left (behind the headline), clearer on the right
+    const sideAlpha = (x) => { if (w < 900) return 0.09; const t = Math.min(1, Math.max(0, (x / w - 0.3) / 0.35)); return 0.05 + t * 0.17; };
+
+    const startReview = () => {
+      const pool = marks.filter((m) => m.x > w * 0.55 && m.x < w * 0.88 && m.y > h * 0.15 && m.y < h * 0.85 && !m.lit);
+      if (!pool.length) return;
+      const m = pool[Math.floor(Math.random() * pool.length)];
+      m.lit = 1;
+      const label = VERDICTS[vi++ % VERDICTS.length];
+      reviews.push({ m, t: 0, label, fail: /✗|revision/.test(label) });
     };
-    size(); addEventListener("resize", size);
-    cv.parentElement.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
-    cv.parentElement.addEventListener("pointerleave", () => { mx = my = -999; });
-    let frame = 0, visible = true;
-    new IntersectionObserver(([en]) => (visible = en.isIntersecting)).observe(cv);
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const RING = 36, HOLD = 110, OUT = 36, LIFE = RING + HOLD + OUT;
+
     const draw = () => {
-      requestAnimationFrame(draw);
-      if (!visible) return;
-      frame++;
       ctx.clearRect(0, 0, w, h);
-      for (let x = gap / 2; x < w; x += gap) {
-        for (let y = gap / 2; y < h; y += gap) {
-          const d = Math.hypot(x - mx, y - my), k = Math.max(0, 1 - d / 160);
-          const fade = Math.min(1, (h - y) / (h * 0.5));
-          ctx.fillStyle = k > 0 ? `rgba(139,227,107,${0.12 + k * 0.7})` : `rgba(237,239,236,${0.07 * fade})`;
-          const r = 1 + k * 1.4;
-          ctx.fillRect(x - r / 2, y - r / 2, r, r);
+      // cursor light
+      if (glow > 0.01) {
+        const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, LIGHT * 1.6);
+        g.addColorStop(0, `rgba(139,227,107,${0.10 * glow})`);
+        g.addColorStop(1, "rgba(139,227,107,0)");
+        ctx.fillStyle = g; ctx.fillRect(lx - LIGHT * 1.6, ly - LIGHT * 1.6, LIGHT * 3.2, LIGHT * 3.2);
+      }
+      ctx.lineCap = "round";
+      for (const m of marks) {
+        const d = Math.hypot(m.x + m.len / 2 - lx, m.y - ly), k = Math.max(0, 1 - d / LIGHT) * glow;
+        if (m.lit) ctx.strokeStyle = "rgba(139,227,107,.85)";
+        else if (k > 0) ctx.strokeStyle = `rgba(${Math.round(237 - 98 * k)},${Math.round(239 - 12 * k)},${Math.round(236 - 129 * k)},${sideAlpha(m.x) + k * 0.7})`;
+        else ctx.strokeStyle = `rgba(237,239,236,${sideAlpha(m.x)})`;
+        ctx.lineWidth = 2 + k;
+        ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x + m.len, m.y); ctx.stroke();
+      }
+      for (const r of reviews) {
+        const cx = r.m.x + r.m.len / 2, cy = r.m.y;
+        const p = ease(Math.min(1, r.t / RING)), alpha = r.t > RING + HOLD ? 1 - (r.t - RING - HOLD) / OUT : 1, rad = 14 + r.m.len / 2;
+        ctx.strokeStyle = `rgba(139,227,107,${0.9 * alpha})`; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); ctx.stroke();
+        if (r.t > RING * 0.7) {
+          const la = Math.min(1, (r.t - RING * 0.7) / 14) * alpha;
+          ctx.strokeStyle = `rgba(139,227,107,${0.5 * la})`;
+          ctx.font = "500 12px 'Geist Mono', ui-monospace, monospace";
+          const tw = ctx.measureText(r.label).width, dir = cx + rad + 22 + tw > w - 16 ? -1 : 1;
+          ctx.beginPath(); ctx.moveTo(cx + dir * rad * 0.72, cy - rad * 0.72); ctx.lineTo(cx + dir * (rad + 14), cy - rad - 10); ctx.stroke();
+          ctx.fillStyle = r.fail ? `rgba(255,150,130,${la})` : `rgba(139,227,107,${la})`;
+          ctx.textAlign = dir > 0 ? "left" : "right";
+          ctx.fillText(r.label, cx + dir * (rad + 18), cy - rad - 7);
         }
       }
-      boxes = boxes.filter((b) => b.t < b.life);
-      boxes.forEach((b) => {
-        b.t++;
-        const a = Math.min(1, b.t / 30, (b.life - b.t) / 30) * 0.5;
-        const p = Math.min(1, b.t / 50);
-        ctx.strokeStyle = `rgba(139,227,107,${a})`; ctx.lineWidth = 1.2;
-        ctx.setLineDash([4, 4]);
-        ctx.strokeRect(b.x, b.y, b.w * p, b.h * p);
-        ctx.setLineDash([]);
-        if (p === 1) {
-          ctx.fillStyle = `rgba(139,227,107,${a})`;
-          ctx.font = "500 10px 'Geist Mono', monospace";
-          ctx.fillText(b.label, b.x + 2, b.y - 6);
-        }
-      });
     };
-    draw();
+
+    const tick = () => {
+      requestAnimationFrame(tick);
+      if (!visible) return;
+      frame++;
+      // light eases toward the cursor and fades in/out
+      const on = mx > -999;
+      if (on) { if (lx < -900) { lx = mx; ly = my; } lx += (mx - lx) * 0.12; ly += (my - ly) * 0.12; }
+      glow += ((on ? 1 : 0) - glow) * 0.08;
+      for (const m of marks) { m.x -= m.v; if (m.x + m.len < 0) { m.x = w + Math.random() * 40; m.y = Math.random() * h; m.lit = 0; } }
+      if (w >= 900 && frame % 140 === 20 && reviews.length < 2) startReview(); // desktop only: on phones the copy fills the width
+      reviews.forEach((r) => { r.t++; if (r.t >= LIFE) r.m.lit = 0; });
+      reviews = reviews.filter((r) => r.t < LIFE);
+      draw();
+    };
+
+    const host = cv.parentElement;
+    host.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    host.addEventListener("pointerleave", () => { mx = my = -999; });
+
+    build();
+    addEventListener("resize", () => { build(); if (reduce) { startReview(); reviews.forEach((r) => (r.t = RING + 20)); draw(); } });
+    if (reduce) { startReview(); reviews.forEach((r) => (r.t = RING + 20)); draw(); }
+    else { new IntersectionObserver(([en]) => (visible = en.isIntersecting)).observe(cv); tick(); }
   }
 
   /* ---------- annotation console ---------- */
