@@ -742,3 +742,4 @@ html.book-open { overflow: hidden; }
 .hero--plain .hero__ctas { justify-content: flex-start; }
 .hero--plain .hero__glow { left: 0; top: -30%; transform: none; width: 900px; height: 700px; opacity: .7; }
 .hero--plain .hero__grid { opacity: 1; }
+@media (max-width: 899px) { .hero--plain { padding-bottom: 190px; } }

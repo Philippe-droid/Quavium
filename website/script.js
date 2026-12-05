@@ -102,7 +102,11 @@
     const sideAlpha = (x) => { if (w < 900) return 0.09; const t = Math.min(1, Math.max(0, (x / w - 0.3) / 0.35)); return 0.05 + t * 0.17; };
 
     const startReview = () => {
-      const pool = marks.filter((m) => m.x > w * 0.55 && m.x < w * 0.88 && m.y > h * 0.15 && m.y < h * 0.85 && !m.lit);
+      // wide screens: to the right of the copy; narrow screens: in the band below the button
+      const wide = w >= 900;
+      const pool = marks.filter((m) => !m.lit && (wide
+        ? m.x > w * 0.55 && m.x < w * 0.88 && m.y > h * 0.15 && m.y < h * 0.85
+        : m.x > w * 0.2 && m.x < w * 0.6 && m.y > h - 150 && m.y < h - 50));
       if (!pool.length) return;
       const m = pool[Math.floor(Math.random() * pool.length)];
       m.lit = 1;
@@ -157,7 +161,7 @@
       if (on) { if (lx < -900) { lx = mx; ly = my; } lx += (mx - lx) * 0.12; ly += (my - ly) * 0.12; }
       glow += ((on ? 1 : 0) - glow) * 0.08;
       for (const m of marks) { m.x -= m.v; if (m.x + m.len < 0) { m.x = w + Math.random() * 40; m.y = Math.random() * h; m.lit = 0; } }
-      if (w >= 900 && frame % 140 === 20 && reviews.length < 2) startReview(); // desktop only: on phones the copy fills the width
+      if (frame % 140 === 20 && reviews.length < (w >= 900 ? 2 : 1)) startReview();
       reviews.forEach((r) => { r.t++; if (r.t >= LIFE) r.m.lit = 0; });
       reviews = reviews.filter((r) => r.t < LIFE);
       draw();
