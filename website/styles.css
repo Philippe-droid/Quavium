@@ -696,17 +696,11 @@ section { position: relative; }
 }
 
 /* ---------- Book a call pop-up ---------- */
-html.book-open { overflow: hidden; }
 .book { width: min(720px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--line-2); border-radius: 20px; background: #0b0e0d; color: var(--ink); box-shadow: 0 40px 120px rgba(0,0,0,.6); overflow: auto; }
-.book[open] { animation: bookIn .35s var(--ease); }
-.book::backdrop { background: rgba(4,6,6,.72); backdrop-filter: blur(6px); }
-@keyframes bookIn { from { opacity: 0; transform: translateY(14px) scale(.98); } }
 .book__form { position: relative; padding: 40px 40px 36px; }
 .book__step { display: grid; gap: 14px; }
 .book h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.035em; line-height: 1.05; font-weight: 500; }
 .book__lede { color: var(--ink-2); font-size: 15px; margin-bottom: 10px; }
-.book__x { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); font-size: 22px; line-height: 1; cursor: pointer; }
-.book__x:hover { color: var(--ink); border-color: var(--ink-3); }
 .book__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
 .book__wide { grid-column: 1 / -1; }
 .book label { display: grid; gap: 7px; font-size: 13px; color: var(--ink-2); }
@@ -734,8 +728,6 @@ html.book-open { overflow: hidden; }
 .book input:not([type=checkbox]), .book select { height: 46px; padding-top: 0; padding-bottom: 0; line-height: 46px; }
 .book label > span em { margin-left: 6px; }
 .book__step[hidden], .book [hidden] { display: none !important; }
-.book:not([open]) { display: none; }
-.book[open] { margin: auto; }
 /* hero: left-aligned so the flowing field and its reviews sit to the right of the copy */
 .hero--plain .hero__inner { text-align: left; align-items: flex-start; }
 .hero--plain .hero__title { max-width: 900px; }
@@ -744,3 +736,8 @@ html.book-open { overflow: hidden; }
 .hero--plain .hero__glow { left: 0; top: -30%; transform: none; width: 900px; height: 700px; opacity: .7; }
 .hero--plain .hero__grid { opacity: 1; }
 @media (max-width: 899px) { .hero--plain { padding-bottom: 190px; } }
+
+/* booking form, inline in the closing section */
+.book--inline { position: relative; width: min(760px, 100%); max-height: none; margin: 40px auto 0; text-align: left; border: 1px solid var(--line-2); border-radius: 20px; background: #0b0e0d; overflow: visible; box-shadow: none; animation: none; }
+.book--inline .book__form { padding: 36px 40px; }
+@media (max-width: 720px) { .book--inline { width: 100%; max-width: 100%; max-height: none; height: auto; border-radius: 16px; border: 1px solid var(--line-2); } .book--inline .book__form { padding: 24px 20px; } }

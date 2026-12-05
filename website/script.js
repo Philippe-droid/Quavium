@@ -299,20 +299,15 @@
    SCHEDULER: optional booking link (Cal.com, Calendly). If set, the thank-you screen offers it. */
 (() => {
   const BOOKING = { ENDPOINT: "", EMAIL: "hello@quavium.com", SCHEDULER: "" };
-  const triggers = document.querySelectorAll("[data-book]");
-  if (!triggers.length || !window.HTMLDialogElement) return;
+  const host = document.getElementById("book");
+  if (!host) return;
 
   const opt = (list) => list.map((v) => `<option>${v}</option>`).join("");
-  const dlg = document.createElement("dialog");
-  dlg.className = "book";
-  dlg.setAttribute("aria-labelledby", "book-title");
+  const dlg = host;
   dlg.innerHTML = `
     <form class="book__form" novalidate>
-      <button type="button" class="book__x" aria-label="Close" data-close>×</button>
       <div class="book__step" data-step="form">
-        <p class="eyebrow">Book a call</p>
-        <h2 id="book-title">Tell us about <span class="serif">your project.</span></h2>
-        <p class="book__lede">A few details help us come to the call prepared. We reply within one business day.</p>
+        <p class="book__lede">A few details help us come to the call prepared.</p>
         <div class="book__grid">
           <label><span>First name</span><input name="first_name" autocomplete="given-name" required /></label>
           <label><span>Last name</span><input name="last_name" autocomplete="family-name" required /></label>
@@ -337,25 +332,11 @@
         <h2>Thanks, <span class="serif" data-name>we'll be in touch.</span></h2>
         <p class="book__lede" data-done-msg>We'll reply within one business day to set up a time.</p>
         <a class="btn btn--primary btn--lg" data-sched hidden target="_blank" rel="noopener">Pick a time now <span class="btn__arrow">→</span></a>
-        <button type="button" class="btn btn--ghost btn--lg" data-close>Close</button>
       </div>
     </form>`;
-  document.body.appendChild(dlg);
 
   const form = dlg.querySelector("form"), err = dlg.querySelector(".book__err");
   const stepForm = dlg.querySelector('[data-step="form"]'), stepDone = dlg.querySelector('[data-step="done"]');
-  const open = (e) => {
-    e && e.preventDefault();
-    stepForm.hidden = false; stepDone.hidden = true; err.hidden = true;
-    dlg.showModal(); document.documentElement.classList.add("book-open");
-    setTimeout(() => form.first_name.focus(), 50);
-  };
-  const close = () => dlg.close();
-  dlg.addEventListener("close", () => document.documentElement.classList.remove("book-open"));
-  triggers.forEach((t) => t.addEventListener("click", open));
-  dlg.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", close));
-  dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
-  if (location.hash === "#book") open();
 
   form.addEventListener("input", (e) => e.target.classList.remove("invalid"));
   form.addEventListener("submit", async (e) => {
