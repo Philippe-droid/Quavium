@@ -23,7 +23,7 @@ Rules: no names, backgrounds, stats, client logos, testimonials or made-up numbe
 **Book a call** is the only call to action. Every `[data-book]` button opens a pop-up enquiry form (built in `script.js`, styled under "Book a call pop-up" in `styles.css`) on every page. It asks for first and last name, work email, phone (optional), company, role, website (optional), what they need, field, start date, a description and how they heard about us, plus a consent box.
 
 Where submissions go is set in the `BOOKING` object near the bottom of `script.js`:
-- `ENDPOINT`: a form backend URL (Formspree, Basin, Getform or a Vercel function) that accepts JSON. Until it is set, the form opens a pre-filled email to `hello@quavium.com` instead.
+- `ENDPOINT`: the Google Apps Script web app URL that saves each enquiry to a Google Sheet (and can email you). Setup steps are at the top of `scripts/booking-sheet.gs`. Until it is set, submitting shows an error asking people to email `hello@quavium.com`.
 - `SCHEDULER`: optional Cal.com or Calendly link, offered on the thank-you screen.
 
 Before launch: have the privacy policy and terms reviewed, and add the legal company name and governing law. Add the social share image (`assets/og.png`, 1200×630).

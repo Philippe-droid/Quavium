@@ -293,9 +293,10 @@
 
 })();
 
-/* ---------- Book a call: enquiry form in a pop-up ----------
-   ENDPOINT: paste a form backend URL (Formspree, Basin, Getform, a Vercel function...)
-   to receive submissions as JSON. Left empty, the form opens a pre-filled email to EMAIL.
+/* ---------- Book a call: enquiry form in the closing section ----------
+   ENDPOINT: the Google Apps Script web app URL (ends in /exec) that appends each enquiry to a
+   Google Sheet. Setup steps are in scripts/booking-sheet.gs. Until it is set, submitting shows
+   an error asking people to email EMAIL instead.
    SCHEDULER: optional booking link (Cal.com, Calendly). If set, the thank-you screen offers it. */
 (() => {
   const BOOKING = { ENDPOINT: "", EMAIL: "hello@quavium.com", SCHEDULER: "" };
@@ -350,15 +351,9 @@
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; btn.firstChild.textContent = "Sending… ";
     try {
-      if (BOOKING.ENDPOINT) {
-        const res = await fetch(BOOKING.ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-        if (!res.ok) throw new Error(res.status);
-      } else {
-        const labels = { name: "Name", email: "Email", company: "Company", phone: "Phone", interest: "Looking for", message: "Details" };
-        const body = Object.entries(labels).map(([k, l]) => `${l}: ${data[k] || "-"}`).join("\n");
-        location.href = `mailto:${BOOKING.EMAIL}?subject=${encodeURIComponent(`Book a call: ${data.company}`)}&body=${encodeURIComponent(body)}`;
-        dlg.querySelector("[data-done-msg]").textContent = "Your email app should open with your details filled in. Press send and we'll reply within one business day.";
-      }
+      if (!BOOKING.ENDPOINT) throw new Error("no endpoint");
+      // Apps Script doesn't send CORS headers, so post as plain text without reading the reply.
+      await fetch(BOOKING.ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
       dlg.querySelector("[data-name]").textContent = `${data.name.trim().split(/\s+/)[0]}.`;
       const s = dlg.querySelector("[data-sched]");
       if (BOOKING.SCHEDULER) { s.href = BOOKING.SCHEDULER; s.hidden = false; }
