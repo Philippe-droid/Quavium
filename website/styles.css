@@ -401,8 +401,6 @@ section { position: relative; }
 .summary dd { margin: 0; text-align: right; color: var(--ink-3); transition: color .3s; }
 .summary dd.set { color: var(--accent); }
 .summary__note { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--ink-2); }
-.book { padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-.book h4 { font-size: 17px; } .book p { font-size: 14px; color: var(--ink-3); }
 
 .quote { padding: 34px; display: grid; gap: 28px; }
 .quote fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 14px; }
@@ -736,6 +734,8 @@ html.book-open { overflow: hidden; }
 .book input:not([type=checkbox]), .book select { height: 46px; padding-top: 0; padding-bottom: 0; line-height: 46px; }
 .book label > span em { margin-left: 6px; }
 .book__step[hidden], .book [hidden] { display: none !important; }
+.book:not([open]) { display: none; }
+.book[open] { margin: auto; }
 /* hero: left-aligned so the flowing field and its reviews sit to the right of the copy */
 .hero--plain .hero__inner { text-align: left; align-items: flex-start; }
 .hero--plain .hero__title { max-width: 900px; }
