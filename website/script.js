@@ -311,7 +311,8 @@
           <label><span>Name</span><input name="name" autocomplete="name" required /></label>
           <label><span>Work email</span><input name="email" type="email" autocomplete="email" required /></label>
           <label><span>Company</span><input name="company" autocomplete="organization" required /></label>
-          <label><span>What are you looking for?</span><select name="interest" required><option value="">Choose one</option>${opt(["Evaluation tasks", "Expert judgments", "Reference solutions", "Tooling", "Not sure yet"])}</select></label>
+          <label><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel" /></label>
+          <label class="book__wide"><span>What are you looking for?</span><select name="interest" required><option value="">Choose one</option>${opt(["Evaluation tasks", "Expert judgments", "Reference solutions", "Tooling", "Not sure yet"])}</select></label>
           <label class="book__wide"><span>A few words about the project</span><textarea name="message" rows="3" required></textarea></label>
         </div>
         <label class="book__check"><input type="checkbox" name="consent" required /><span>I agree that Quavium AI may contact me about this enquiry, as described in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
@@ -353,7 +354,7 @@
         const res = await fetch(BOOKING.ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
         if (!res.ok) throw new Error(res.status);
       } else {
-        const labels = { name: "Name", email: "Email", company: "Company", interest: "Looking for", message: "Details" };
+        const labels = { name: "Name", email: "Email", company: "Company", phone: "Phone", interest: "Looking for", message: "Details" };
         const body = Object.entries(labels).map(([k, l]) => `${l}: ${data[k] || "-"}`).join("\n");
         location.href = `mailto:${BOOKING.EMAIL}?subject=${encodeURIComponent(`Book a call: ${data.company}`)}&body=${encodeURIComponent(body)}`;
         dlg.querySelector("[data-done-msg]").textContent = "Your email app should open with your details filled in. Press send and we'll reply within one business day.";
