@@ -299,7 +299,7 @@
    an error asking people to email EMAIL instead.
    SCHEDULER: optional booking link (Cal.com, Calendly). If set, the thank-you screen offers it. */
 (() => {
-  const BOOKING = { ENDPOINT: "", EMAIL: "hello@quavium.com", SCHEDULER: "" };
+  const BOOKING = { ENDPOINT: "https://script.google.com/macros/s/AKfycbxNNNMUVvoPrtxBpuynyxLYgFzRoYu3mjOHvbOGjoDYb7d7pGmWXeYQ_QqKLoKGpPwY/exec", EMAIL: "hello@quavium.com", SCHEDULER: "" };
   const host = document.getElementById("book");
   if (!host) return;
 
