@@ -282,10 +282,17 @@
     const resize = () => {
       const r = cv.getBoundingClientRect(); Wd = r.width; Ht = r.height; dpr = Math.min(2, devicePixelRatio || 1);
       cv.width = Wd * dpr; cv.height = Ht * dpr;
-      const mobile = Wd < 860, hudH = $(".hud") ? $(".hud").offsetHeight : 0;
+      const mobile = Wd <= 860, hudH = $(".hud") ? $(".hud").offsetHeight : 0;
       let bx, by, bw, bh;
       if (mobile) { const note = $(".hero__note"), top = note ? note.getBoundingClientRect().bottom - r.top + 28 : Ht * 0.55; bx = 12; bw = Wd - 24; by = top; bh = Math.max(120, Ht - hudH - 44 - top); }
-      else { bx = Wd * 0.42; bw = Wd * 0.57 - 10; by = Ht * 0.12; bh = Ht * 0.62; }
+      else {
+        // keep the track clear of the headline and copy, and above the HUD
+        let tr = Wd * 0.4;
+        $$(".hero__title .line > span, .hero__lede, .hero__cta .btn").forEach((el) => { tr = Math.max(tr, el.getBoundingClientRect().right - r.left); });
+        const hud = $(".hud"), hudTop = hud ? hud.getBoundingClientRect().top - r.top : Ht;
+        bx = tr + 24; bw = Wd - Math.max(24, (Wd - 1320) / 4) - bx; by = Math.max(96, Ht * 0.1);
+        bh = Math.max(Ht * 0.42, hudTop - 20 - by);
+      }
       sc = Math.min(bw / TW, bh / TH); ox = bx + (bw - TW * sc) / 2; oy = by + (bh - TH * sc) / 2;
       // static layer
       bg = document.createElement("canvas"); bg.width = cv.width; bg.height = cv.height;
@@ -361,6 +368,7 @@
     const go = () => { if (!running && !pausedSim) { running = true; raf = requestAnimationFrame(tick); } };
 
     resize(); reset(); draw();
+    document.fonts && document.fonts.ready.then(() => { resize(); draw(); });
     if (reduce) setLog("Animation is paused because your device prefers reduced motion. Press Play animations at the bottom of the page to watch it learn.");
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { resize(); draw(); }, 150); });
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) go(); }, { threshold: 0.05 }).observe(cv);
