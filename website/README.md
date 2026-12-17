@@ -1,6 +1,6 @@
 # Quavium AI website
 
-Public website for **Quavium AI** (quavium.com), which builds automations, AI agents, custom models, tools and software. The site is aimed at businesses and AI teams and built to book free consults. Plain static HTML/CSS/JS, no build step. On Vercel, set the project Root Directory to `website`.
+Public website for **Quavium AI** (quavium.com), which builds automations and AI agents, and trains and creates custom models and tools. The site is aimed at businesses and AI teams and built to book free consults. Plain static HTML/CSS/JS, no build step. On Vercel, set the project Root Directory to `website`.
 
 ```
 index.html        the homepage
@@ -16,7 +16,7 @@ Run locally: `python3 -m http.server` and open http://localhost:8000.
 
 ## Purpose and content
 
-Quavium AI builds automations, agentic workflows, custom models (built and trained: SFT, RL), and custom software and tools for businesses, plus data collection, evaluation sets and hard tasks for AI labs. The site leads with the "ladder": prompting and automation first, agents next, a trained model only when nothing simpler works. Sections: hero with a live reinforcement-learning simulation (a population of small neural-network drivers learning the track by neuroevolution, all in `script.js`), statement, the ladder (sticky scroll), seven services, why train a model, proof (Andrew's RL race-car footage in `assets/media/`), four-step process with the data question, work built by the team, the free-automation offer, industries, contact form, FAQ, footer.
+Quavium AI builds automations, agentic workflows, and model training and creation (SFT, RL; custom models and tools) for businesses, plus data collection, evaluation sets and hard tasks for AI labs. The site leads with the "ladder": prompting and automation first, agents next, a trained model only when nothing simpler works. Sections: hero with a live reinforcement-learning simulation (a population of small neural-network drivers learning the track by neuroevolution, all in `script.js`), statement, the ladder (sticky scroll), six services, why train a model, proof (Andrew's RL race-car footage in `assets/media/`), four-step process with the data question, work built by the team, the free-automation offer, industries, contact form, FAQ, footer.
 
 Content rules (updated Dec 2026): demos, interactive visuals and team work examples are allowed. Keep numbers honest: anything illustrative is labelled as such. The free consult includes one automation the team can build in about a day.
 

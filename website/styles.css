@@ -417,3 +417,4 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* legal pages keep their simpler header */
 .nav .container.nav__inner { padding: 10px 10px 10px 20px; }
 .nav .logo img { height: 24px; width: auto; }
+.svc__sub { color: var(--paper); font-weight: 600; }
