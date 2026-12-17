@@ -125,6 +125,27 @@
     setInterval(step, 1100);
   }
 
+  /* ---------- proof: training runs, played in order ---------- */
+  const rv = $("[data-runs-video]"), runBtns = $$("[data-run]"), runTag = $("[data-run-tag]");
+  if (rv && runBtns.length) {
+    let ri = 0, started = false, inView = false;
+    const pick = (i, play) => {
+      ri = i;
+      runBtns.forEach((b, k) => { b.classList.toggle("is-on", k === i); b.setAttribute("aria-pressed", k === i); });
+      if (runTag) runTag.textContent = runBtns[i].dataset.tag;
+      rv.poster = runBtns[i].dataset.poster; rv.src = runBtns[i].dataset.run;
+      rv.loop = i === runBtns.length - 1; started = true;
+      if (play === "force" || (play && !reduce && !paused)) rv.play().catch(() => {});
+    };
+    rv.addEventListener("ended", () => { if (ri < runBtns.length - 1) pick(ri + 1, inView); });
+    runBtns.forEach((b, i) => b.addEventListener("click", () => pick(i, "force")));
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView) { if (!started) pick(0, true); else if (!reduce && !paused) rv.play().catch(() => {}); }
+      else rv.pause();
+    }, { threshold: 0.25 }).observe(rv);
+  }
+
   /* ---------- lazy video ---------- */
   $$("[data-lazy-video]").forEach((v) => {
     const obs = new IntersectionObserver(([e]) => {

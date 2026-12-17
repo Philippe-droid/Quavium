@@ -456,3 +456,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .svc__more { display: inline-block; margin: -14px 0 34px; color: var(--paper); border-bottom: 1px solid var(--hot); font-size: 15px; }
 .svc__more:hover { color: var(--hot); }
 @media (max-width: 860px) { .spage__steps { grid-template-columns: 1fr; } .spage { padding-top: 110px; } }
+
+/* ---------- proof: training runs ---------- */
+.frame video { background: #000; }
+.frame__tag-sep { color: var(--mute-2); }
+.runs { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; }
+.run { width: 100%; display: grid; grid-template-columns: minmax(0, 1.25fr) 1fr 44px; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(241,239,233,.02); text-align: left; transition: border-color .25s, background .25s; }
+.run:hover { border-color: var(--line-2); }
+.run__t { font-size: 14px; color: var(--mute); transition: color .25s; }
+.run__bar { height: 4px; border-radius: 4px; background: rgba(241,239,233,.08); overflow: hidden; }
+.run__bar i { display: block; height: 100%; width: var(--p); background: var(--mute-2); border-radius: 4px; transition: background .25s; }
+.run__d { font-size: 11px; color: var(--mute-2); text-align: right; }
+.run.is-on { border-color: var(--hot); background: rgba(255,90,31,.06); }
+.run.is-on .run__t { color: var(--paper); }
+.run.is-on .run__bar i { background: var(--hot); }
+.run--final .run__t { color: var(--paper); }
+.run--final .run__bar i { background: var(--hot-2); }
+@media (max-width: 520px) { .run { grid-template-columns: 1fr 64px 40px; gap: 10px; } .run__t { font-size: 13px; } }
