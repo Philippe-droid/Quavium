@@ -1,311 +1,399 @@
-/* Quavium AI — interactions. No dependencies. */
+/* Quavium AI — site interactions. No dependencies. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mq = matchMedia("(prefers-reduced-motion: reduce)");
+  let reduce = mq.matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  /* ---------- placeholder outline mode ---------- */
-  if (new URLSearchParams(location.search).has("ph")) document.body.classList.add("show-ph");
-  addEventListener("keydown", (e) => {
-    if (e.shiftKey && e.key.toLowerCase() === "p" && !/input|textarea/i.test(e.target.tagName)) document.body.classList.toggle("show-ph");
-  });
-
-  const phBtn = $("[data-ph-toggle]");
-  phBtn && phBtn.addEventListener("click", () => {
-    const on = document.body.classList.toggle("show-ph");
-    $("b", phBtn).textContent = on ? "hide placeholders" : "show placeholders";
-  });
-
-  /* ---------- year ---------- */
+  /* ---------- year, clock ---------- */
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+  const clock = $("[data-clock]");
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat("en-CA", { hour: "numeric", minute: "2-digit", timeZone: "America/Vancouver" });
+    const tick = () => (clock.textContent = fmt.format(new Date()).replace(/\s?([ap])\.?m\.?/i, (m, p) => " " + p.toUpperCase() + "M"));
+    tick(); setInterval(tick, 15000);
+  }
 
-  /* ---------- nav: scrolled state, progress, active link, mobile ---------- */
-  const nav = $(".nav"), bar = $(".progress span"), sticky = $(".sticky-cta");
+  /* ---------- nav: stuck state, mobile sheet, active link, progress ---------- */
+  const nav = $(".nav"), bar = $(".progress span"), burger = $("[data-burger]");
   const onScroll = () => {
-    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
-    nav && nav.classList.toggle("is-scrolled", y > 10);
-    if (bar) bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
-    const contactEl = $("#contact");
-    if (sticky && contactEl) {
-      const contact = contactEl.getBoundingClientRect();
-      sticky.classList.toggle("show", y > innerHeight * 0.9 && (contact.top > innerHeight || contact.bottom < 0));
-    }
-    // console tilt flattens as you scroll
-    const c = $(".console");
-    if (c && !reduce) c.style.setProperty("--tilt", `${Math.max(0, 8 - y / 40)}deg`);
+    nav && nav.classList.toggle("is-stuck", scrollY > 30);
+    if (!bar) return;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
   };
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  const burger = $(".nav__burger"), mob = $(".nav__mobile");
-  if (burger && mob) {
-    burger.addEventListener("click", () => {
-      const open = burger.getAttribute("aria-expanded") !== "true";
-      burger.setAttribute("aria-expanded", open);
-      mob.hidden = !open;
-    });
-    $$(".nav__mobile a").forEach((a) => a.addEventListener("click", () => { mob.hidden = true; burger.setAttribute("aria-expanded", "false"); }));
-  }
-
-  const navLinks = $$(".nav__links a");
-  const secObs = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  ["services", "approach", "security", "faq"].forEach((id) => { const s = document.getElementById(id); s && secObs.observe(s); });
-
-  /* ---------- reveal on scroll ---------- */
-  const revObs = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); revObs.unobserve(en.target); } });
-  }, { threshold: 0.15 });
-  $$(".reveal").forEach((el, i) => { el.style.setProperty("--rd", `${(i % 4) * 0.08}s`); revObs.observe(el); });
-  $$(".svc__demo, .targets").forEach((el) => revObs.observe(el));
-
-  /* ---------- counters ---------- */
-  const countObs = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      const el = en.target, to = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0;
-      const t0 = performance.now(), dur = reduce ? 1 : 1600;
-      const tick = (t) => {
-        const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
-        el.textContent = (to * e).toFixed(dec);
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      countObs.unobserve(el);
-    });
-  }, { threshold: 0.6 });
-  $$("[data-count]").forEach((el) => countObs.observe(el));
-
-  /* ---------- hero: a field of drifting marks (model outputs) flowing left; every few
-     seconds one is "reviewed" by a green ring with a short verdict. The cursor carries a
-     soft light that brightens and tints the marks it passes over. ---------- */
-  const cv = $(".hero__grid");
-  if (cv) {
-    const ctx = cv.getContext("2d");
-    const VERDICTS = ["✓ pass", "✗ fails step 3", "preferred: B", "rubric 4 / 5", "needs revision", "✓ verified"];
-    const LIGHT = 180; // cursor light radius (px)
-    let w = 0, h = 0, marks = [], reviews = [], frame = 0, visible = true, vi = 0;
-    let mx = -999, my = -999, lx = -999, ly = -999, glow = 0;
-
-    const build = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      w = cv.clientWidth; h = cv.clientHeight;
-      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round((w * h) / 5200);
-      marks = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, len: 6 + Math.random() * 22, v: 0.08 + Math.random() * 0.18, lit: 0 }));
-      reviews = [];
-    };
-    // dim on the left (behind the headline), clearer on the right
-    const sideAlpha = (x) => { if (w < 900) return 0.09; const t = Math.min(1, Math.max(0, (x / w - 0.3) / 0.35)); return 0.05 + t * 0.17; };
-
-    const startReview = () => {
-      // wide screens: to the right of the copy; narrow screens: in the band below the button
-      const wide = w >= 900;
-      const pool = marks.filter((m) => !m.lit && (wide
-        ? m.x > w * 0.55 && m.x < w * 0.88 && m.y > h * 0.15 && m.y < h * 0.85
-        : m.x > w * 0.2 && m.x < w * 0.6 && m.y > h - 150 && m.y < h - 50));
-      if (!pool.length) return;
-      const m = pool[Math.floor(Math.random() * pool.length)];
-      m.lit = 1;
-      const label = VERDICTS[vi++ % VERDICTS.length];
-      reviews.push({ m, t: 0, label, fail: /✗|revision/.test(label) });
-    };
-    const ease = (t) => 1 - Math.pow(1 - t, 3);
-    const RING = 36, HOLD = 110, OUT = 36, LIFE = RING + HOLD + OUT;
-
-    const draw = () => {
-      ctx.clearRect(0, 0, w, h);
-      // cursor light
-      if (glow > 0.01) {
-        const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, LIGHT * 1.6);
-        g.addColorStop(0, `rgba(139,227,107,${0.10 * glow})`);
-        g.addColorStop(1, "rgba(139,227,107,0)");
-        ctx.fillStyle = g; ctx.fillRect(lx - LIGHT * 1.6, ly - LIGHT * 1.6, LIGHT * 3.2, LIGHT * 3.2);
-      }
-      ctx.lineCap = "round";
-      for (const m of marks) {
-        const d = Math.hypot(m.x + m.len / 2 - lx, m.y - ly), k = Math.max(0, 1 - d / LIGHT) * glow;
-        if (m.lit) ctx.strokeStyle = "rgba(139,227,107,.85)";
-        else if (k > 0) ctx.strokeStyle = `rgba(${Math.round(237 - 98 * k)},${Math.round(239 - 12 * k)},${Math.round(236 - 129 * k)},${sideAlpha(m.x) + k * 0.7})`;
-        else ctx.strokeStyle = `rgba(237,239,236,${sideAlpha(m.x)})`;
-        ctx.lineWidth = 2 + k;
-        ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x + m.len, m.y); ctx.stroke();
-      }
-      for (const r of reviews) {
-        const cx = r.m.x + r.m.len / 2, cy = r.m.y;
-        const p = ease(Math.min(1, r.t / RING)), alpha = r.t > RING + HOLD ? 1 - (r.t - RING - HOLD) / OUT : 1, rad = 14 + r.m.len / 2;
-        ctx.strokeStyle = `rgba(139,227,107,${0.9 * alpha})`; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); ctx.stroke();
-        if (r.t > RING * 0.7) {
-          const la = Math.min(1, (r.t - RING * 0.7) / 14) * alpha;
-          ctx.strokeStyle = `rgba(139,227,107,${0.5 * la})`;
-          ctx.font = "500 12px 'Geist Mono', ui-monospace, monospace";
-          const tw = ctx.measureText(r.label).width, dir = cx + rad + 22 + tw > w - 16 ? -1 : 1;
-          ctx.beginPath(); ctx.moveTo(cx + dir * rad * 0.72, cy - rad * 0.72); ctx.lineTo(cx + dir * (rad + 14), cy - rad - 10); ctx.stroke();
-          ctx.fillStyle = r.fail ? `rgba(255,150,130,${la})` : `rgba(139,227,107,${la})`;
-          ctx.textAlign = dir > 0 ? "left" : "right";
-          ctx.fillText(r.label, cx + dir * (rad + 18), cy - rad - 7);
-        }
-      }
-    };
-
-    const tick = () => {
-      requestAnimationFrame(tick);
-      if (!visible) return;
-      frame++;
-      // light eases toward the cursor and fades in/out
-      const on = mx > -999;
-      if (on) { if (lx < -900) { lx = mx; ly = my; } lx += (mx - lx) * 0.12; ly += (my - ly) * 0.12; }
-      glow += ((on ? 1 : 0) - glow) * 0.08;
-      for (const m of marks) { m.x -= m.v; if (m.x + m.len < 0) { m.x = w + Math.random() * 40; m.y = Math.random() * h; m.lit = 0; } }
-      if (frame % 140 === 20 && reviews.length < (w >= 900 ? 2 : 1)) startReview();
-      reviews.forEach((r) => { r.t++; if (r.t >= LIFE) r.m.lit = 0; });
-      reviews = reviews.filter((r) => r.t < LIFE);
-      draw();
-    };
-
-    const host = cv.parentElement;
-    host.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
-    host.addEventListener("pointerleave", () => { mx = my = -999; });
-
-    build();
-    addEventListener("resize", () => { build(); if (reduce) { startReview(); reviews.forEach((r) => (r.t = RING + 20)); draw(); } });
-    if (reduce) { startReview(); reviews.forEach((r) => (r.t = RING + 20)); draw(); }
-    else { new IntersectionObserver(([en]) => (visible = en.isIntersecting)).observe(cv); tick(); }
-  }
-
-  /* ---------- annotation console ---------- */
-  const con = $("[data-console]");
-  if (con) {
-    const tabs = $$(".console__tabs button", con), panes = $$(".pane", con), qa = $("[data-qa]", con);
-    const CYCLE = 6000;
-    con.style.setProperty("--cycle", CYCLE + "ms");
-    let idx = 0, timer, qaTimers = [];
-    const runQA = () => {
-      qaTimers.forEach(clearTimeout); qa.textContent = "0";
-      [1, 2, 3].forEach((n, i) => qaTimers.push(setTimeout(() => (qa.textContent = n), 900 + i * 1100)));
-    };
-    const seq = (sel, p, gap, d0) => {
-      const els = $$(sel, p); els.forEach((r) => r.classList.remove("on"));
-      els.forEach((r, i) => setTimeout(() => r.classList.add("on"), d0 + i * gap));
-    };
-    const judge = (p) => {
-      const a = $('[data-resp="a"]', p), b = $('[data-resp="b"]', p);
-      a.classList.remove("win"); b.classList.remove("lose");
-      setTimeout(() => { a.classList.add("win"); b.classList.add("lose"); }, 1600);
-    };
-    const FX = { runs: (p) => seq(".run", p, 900, 500), steps: (p) => seq(".sol__steps li", p, 800, 300), judge };
-    const show = (i) => {
-      idx = i;
-      tabs.forEach((t, j) => { t.classList.toggle("is-active", j === i); t.setAttribute("aria-selected", j === i); });
-      panes.forEach((p, j) => {
-        p.classList.toggle("is-active", j === i);
-        if (j === i) { // restart CSS animations
-          $$(".bbox rect, .bbox text, .seg", p).forEach((el) => { el.style.animation = "none"; el.getBoundingClientRect(); el.style.animation = ""; });
-        }
-      });
-      // restart tab progress bar
-      const at = tabs[i]; at.classList.remove("is-active"); at.getBoundingClientRect(); at.classList.add("is-active");
-      runQA();
-      const fx = FX[panes[i].dataset.fx];
-      fx && fx(panes[i]);
-    };
-    const next = () => show((idx + 1) % tabs.length);
-    const start = () => { clearInterval(timer); if (!reduce) timer = setInterval(next, CYCLE); };
-    tabs.forEach((t, i) => t.addEventListener("click", () => { show(i); start(); }));
-    con.addEventListener("mouseenter", () => { clearInterval(timer); con.classList.add("is-paused"); });
-    con.addEventListener("mouseleave", () => { con.classList.remove("is-paused"); start(); });
-    show(0); start();
-  }
-
-  /* ---------- waveforms ---------- */
-  $$("[data-wave]").forEach((wv) => {
-    const n = wv.classList.contains("wave--sm") ? 72 : 110;
-    for (let i = 0; i < n; i++) {
-      const env = Math.sin((i / n) * Math.PI) * 0.6 + 0.4;
-      const h = Math.max(6, Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.17)) * 100 * env + Math.random() * 18);
-      const bar = document.createElement("i"); bar.style.setProperty("--h", Math.min(100, h) + "%"); wv.appendChild(bar);
-    }
-    if (reduce) return;
-    const bars = $$("i", wv); let p = 0;
-    setInterval(() => { bars.forEach((b, i) => b.classList.toggle("on", i <= p)); p = (p + 1) % (bars.length + 12); }, 6000 / bars.length);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  burger && burger.addEventListener("click", () => {
+    const open = !nav.classList.contains("is-open");
+    nav.classList.toggle("is-open", open); burger.setAttribute("aria-expanded", open);
   });
+  $$(".nav__sheet a").forEach((a) => a.addEventListener("click", () => { nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); }));
+  const links = $$(".nav__links a");
+  const secObs = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  links.forEach((a) => { const h = a.getAttribute("href"); const s = h && h[0] === "#" && h.length > 1 ? $(h) : null; s && secObs.observe(s); });
 
-  /* video frames ticker */
-  const frames = $$(".vframes i");
-  if (frames.length && !reduce) { let f = 0; setInterval(() => { frames.forEach((x, i) => x.classList.toggle("on", i === f)); f = (f + 1) % frames.length; }, 500); }
-
-  /* ---------- services: sticky nav sync ---------- */
-  const svcLinks = $$(".svc__nav a");
-  const svcObs = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) svcLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
-    });
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  $$(".svc__panel").forEach((p) => svcObs.observe(p));
+  /* ---------- reveals ---------- */
+  requestAnimationFrame(() => { const h = $(".hero"); h && h.classList.add("is-in"); });
+  const revObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); revObs.unobserve(e.target); } }), { threshold: 0.2 });
+  $$(".why__item").forEach((el) => revObs.observe(el));
 
   /* ---------- statement: words light up as you scroll ---------- */
   const st = $("[data-words]");
   if (st) {
-    const all = st.textContent.trim().split(/\s+/), from = all.length - (st.dataset.hl || "").trim().split(/\s+/).filter(Boolean).length;
+    const all = st.textContent.trim().split(/\s+/);
+    const from = all.length - (st.dataset.hl || "").trim().split(/\s+/).filter(Boolean).length;
     st.innerHTML = all.map((w, i) => `<span class="w${i >= from ? " hl" : ""}">${w}</span>`).join(" ");
     const words = $$(".w", st);
     const upd = () => {
       const r = st.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
+      const p = clamp((innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.3), 0, 1);
       const n = Math.round(p * words.length);
-      words.forEach((w, i) => w.classList.toggle("on", i < n || reduce));
+      words.forEach((w, i) => w.classList.toggle("on", reduce || i < n));
     };
     addEventListener("scroll", upd, { passive: true }); upd();
   }
 
-  /* ---------- process: line + lit steps ---------- */
-  const steps = $("[data-steps]"), line = $(".steps__line span");
+  /* ---------- ladder: sticky scroll picks the rung ---------- */
+  const ladder = $("#ladder");
+  if (ladder) {
+    const rungs = $$(".rung", ladder);
+    const nameEl = $("[data-rung-name]"), whenEl = $("[data-when]");
+    const M = [
+      { acc: 52, cost: 68, lat: 50, own: 18, when: "The task is common, the volume is modest, and a general model already gets it mostly right." },
+      { acc: 74, cost: 86, lat: 78, own: 42, when: "The work takes several steps, needs to look things up or use your tools, and a person should approve the result." },
+      { acc: 93, cost: 22, lat: 18, own: 96, when: "The task is narrow and high-volume, and you need more accuracy, lower cost or faster answers than any general model gives." },
+    ];
+    const good = { acc: (v) => v >= 85, own: (v) => v >= 80, cost: (v) => v <= 35, lat: (v) => v <= 35 };
+    let cur = -1;
+    const set = (i) => {
+      if (i === cur) return; cur = i;
+      rungs.forEach((r, j) => r.classList.toggle("is-on", j === i));
+      nameEl.textContent = $(".rung__t", rungs[i]).textContent;
+      whenEl.textContent = M[i].when;
+      $$(".meter", ladder).forEach((m) => {
+        const k = m.dataset.m, v = M[i][k];
+        m.style.setProperty("--v", v + "%"); m.dataset.good = good[k](v);
+      });
+    };
+    const sticky = () => getComputedStyle($(".ladder__sticky", ladder)).position === "sticky";
+    const upd = () => {
+      if (!sticky()) return;
+      const r = ladder.getBoundingClientRect();
+      const p = clamp(-r.top / (r.height - innerHeight), 0, 0.999);
+      set(Math.floor(p * M.length));
+    };
+    rungs.forEach((r, i) => $("button", r).addEventListener("click", () => {
+      if (sticky()) {
+        const top = ladder.offsetTop + (ladder.offsetHeight - innerHeight) * ((i + 0.5) / M.length);
+        scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+      } else set(i);
+    }));
+    set(0);
+    addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  }
+
+  /* ---------- services accordion ---------- */
+  const svcRows = $$(".svc__row");
+  const openSvc = (row, open) => { row.classList.toggle("is-open", open); $(".svc__top", row).setAttribute("aria-expanded", open); };
+  svcRows.forEach((row) => $(".svc__top", row).addEventListener("click", () => {
+    const open = !row.classList.contains("is-open");
+    svcRows.forEach((r) => openSvc(r, false)); openSvc(row, open);
+  }));
+  svcRows[0] && openSvc(svcRows[0], true);
+
+  /* ---------- process line ---------- */
+  const steps = $("[data-steps]");
   if (steps) {
-    const items = $$(".step", steps);
+    const items = $$(".step", steps), line = $(".steps__line span", steps);
     const upd = () => {
       const r = steps.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / (r.height + innerHeight * 0.2)));
-      line.parentElement.style.setProperty("--p", p);
+      const p = reduce ? 1 : clamp((innerHeight * 0.8 - r.top) / (r.height + innerHeight * 0.1), 0, 1);
       line.style.transform = `scaleX(${p})`;
-      items.forEach((it, i) => it.classList.toggle("is-lit", p >= (i + 0.5) / items.length));
+      items.forEach((it, i) => it.classList.toggle("is-lit", p >= (i + 0.35) / items.length));
     };
     addEventListener("scroll", upd, { passive: true }); upd();
   }
 
-  /* ---------- card spotlight + magnetic buttons ---------- */
-  $$(".card").forEach((c) => c.addEventListener("pointermove", (e) => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
-  }));
+  /* ---------- fields: one lights at a time ---------- */
+  const fields = $$("[data-fields] span");
+  if (fields.length) {
+    let f = 0;
+    const step = () => { if (paused) return; fields.forEach((s, i) => s.classList.toggle("is-on", i === f)); f = (f + 1) % fields.length; };
+    setInterval(step, 1100);
+  }
+
+  /* ---------- lazy video ---------- */
+  $$("[data-lazy-video]").forEach((v) => {
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        const s = $("source", v);
+        if (s && !s.src) { s.src = s.dataset.src; v.load(); }
+        if (!reduce && !paused) v.play().catch(() => {});
+      } else v.pause();
+    }, { threshold: 0.25 });
+    obs.observe(v);
+  });
+
+  /* ---------- magnetic buttons ---------- */
   if (!reduce && matchMedia("(pointer: fine)").matches) {
     $$(".magnetic").forEach((b) => {
       b.addEventListener("pointermove", (e) => {
         const r = b.getBoundingClientRect();
-        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.16}px, ${(e.clientY - r.top - r.height / 2) * 0.28}px)`;
       });
       b.addEventListener("pointerleave", () => (b.style.transform = ""));
     });
   }
 
+  /* ---------- pause animations ---------- */
+  let paused = reduce;
+  const motionBtn = $("[data-motion]");
+  const setPaused = (p) => {
+    paused = p; document.documentElement.classList.toggle("no-motion", p);
+    if (motionBtn) { motionBtn.setAttribute("aria-pressed", p); motionBtn.textContent = p ? "Play animations" : "Pause animations"; }
+    $$("video").forEach((v) => (p ? v.pause() : null));
+    sim && sim.setPaused(p);
+  };
+  motionBtn && motionBtn.addEventListener("click", () => setPaused(!paused));
+
+  /* =====================================================================
+     HERO SIMULATION
+     A population of tiny neural-network drivers learns a circuit by
+     neuroevolution: each car sees the track through 5 distance sensors,
+     steers and throttles, and is scored on how far it gets. The best
+     survive and mutate. Nothing here is scripted: they really learn.
+     ===================================================================== */
+  const sim = (() => {
+    const cv = $("[data-sim]");
+    if (!cv) return null;
+    const ctx = cv.getContext("2d");
+    const hud = Object.fromEntries($$("[data-hud]").map((el) => [el.dataset.hud, el]));
+    const TW = 1.6, TH = 0.9, W = 0.05;              // track space and half-width
+    const CP = [[0.22,0.72],[0.15,0.45],[0.27,0.2],[0.52,0.13],[0.68,0.28],[0.84,0.2],[1.12,0.12],[1.38,0.2],[1.47,0.44],[1.34,0.67],[1.1,0.6],[0.92,0.72],[0.68,0.83],[0.42,0.84]];
+
+    // centreline: closed Catmull-Rom, resampled to equal arc length
+    const dense = [];
+    for (let i = 0; i < CP.length; i++) {
+      const p0 = CP[(i - 1 + CP.length) % CP.length], p1 = CP[i], p2 = CP[(i + 1) % CP.length], p3 = CP[(i + 2) % CP.length];
+      for (let t = 0; t < 1; t += 1 / 60) {
+        const t2 = t * t, t3 = t2 * t;
+        dense.push([0, 1].map((k) => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3)));
+      }
+    }
+    const cum = [0];
+    for (let i = 1; i <= dense.length; i++) { const a = dense[i - 1], b = dense[i % dense.length]; cum.push(cum[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+    const LEN = cum[cum.length - 1], N = 480, C = [];
+    for (let i = 0, j = 0; i < N; i++) {
+      const d = (i / N) * LEN; while (cum[j + 1] < d) j++;
+      const a = dense[j], b = dense[(j + 1) % dense.length], f = (d - cum[j]) / (cum[j + 1] - cum[j] || 1);
+      C.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+    }
+
+    // distance field over track space: distance to centreline + nearest index
+    const GX = 240, GY = 135, cs = TW / GX, DF = new Float32Array(GX * GY), DI = new Uint16Array(GX * GY);
+    for (let gy = 0; gy < GY; gy++) for (let gx = 0; gx < GX; gx++) {
+      const x = (gx + 0.5) * cs, y = (gy + 0.5) * cs; let best = 1e9, bi = 0;
+      for (let i = 0; i < N; i++) { const dx = C[i][0] - x, dy = C[i][1] - y, d = dx * dx + dy * dy; if (d < best) { best = d; bi = i; } }
+      DF[gy * GX + gx] = Math.sqrt(best); DI[gy * GX + gx] = bi;
+    }
+    const cell = (x, y) => { const gx = Math.floor(x / cs), gy = Math.floor(y / cs); return gx < 0 || gy < 0 || gx >= GX || gy >= GY ? -1 : gy * GX + gx; };
+    const dist = (x, y) => { const c = cell(x, y); return c < 0 ? 1 : DF[c]; };
+
+    // brain: 7 inputs -> 8 hidden (tanh) -> steer, throttle
+    const NI = 7, NH = 8, NW = NI * NH + (NH + 1) * 2;
+    const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    const randBrain = () => Float32Array.from({ length: NW }, () => gauss() * 0.9);
+    const think = (w, inp, out) => {
+      let s = 0, t = 0;
+      for (let h = 0; h < NH; h++) {
+        let a = 0; for (let i = 0; i < NI; i++) a += w[h * NI + i] * inp[i];
+        a = Math.tanh(a); const o = NI * NH;
+        s += w[o + h] * a; t += w[o + NH + 1 + h] * a;
+      }
+      s += w[NI * NH + NH]; t += w[NW - 1];
+      out[0] = Math.tanh(s); out[1] = 1 / (1 + Math.exp(-t));
+    };
+
+    const P = 28, ELITE = 4, T_GEN = 26, DT = 1 / 60, VMAX = 0.5;
+    const ANG = [-1.05, -0.5, 0, 0.5, 1.05];
+    const start = { x: C[0][0], y: C[0][1], h: Math.atan2(C[2][1] - C[0][1], C[2][0] - C[0][0]) };
+    let cars = [], gen = 1, t = 0, bestLap = null, liveLap = null, bestLine = null, bestFit = 0, genBest = 0, log = hud.log ? hud.log.textContent : "";
+    const inp = new Float32Array(NI), out = new Float32Array(2);
+
+    const spawn = (brains) => {
+      cars = brains.map((b, i) => ({ b, x: start.x, y: start.y, h: start.h, v: 0.12, alive: true, prog: 0, last: 0, maxP: 0, stall: 0, lap: null, path: [], trail: [], champ: i === 0 && gen > 1, crash: null }));
+      t = 0; genBest = 0;
+    };
+    const reset = () => { gen = 1; bestLap = null; liveLap = null; bestLine = null; bestFit = 0; spawn(Array.from({ length: P }, randBrain)); setLog("Random policies. Nobody has told them how to drive."); };
+
+    const stepCar = (c) => {
+      for (let k = 0; k < 5; k++) {
+        const a = c.h + ANG[k], ca = Math.cos(a), sa = Math.sin(a); let d = 0;
+        while (d < 0.3 && dist(c.x + ca * d, c.y + sa * d) < W) d += 0.012;
+        inp[k] = d / 0.3;
+      }
+      inp[5] = c.v / VMAX; inp[6] = 1;
+      think(c.b, inp, out);
+      const target = 0.1 + out[1] * (VMAX - 0.1);
+      c.v += (target - c.v) * 3 * DT;
+      c.h += out[0] * 3.1 * DT;
+      c.x += Math.cos(c.h) * c.v * DT; c.y += Math.sin(c.h) * c.v * DT;
+      const ci = cell(c.x, c.y);
+      if (ci < 0 || DF[ci] > W) { c.alive = false; c.crash = [c.x, c.y]; return; }
+      let d = DI[ci] - c.last; if (d < -N / 2) d += N; if (d > N / 2) d -= N;
+      c.prog += d; c.last = DI[ci];
+      if (c.prog > c.maxP + 0.5) { c.maxP = c.prog; c.stall = 0; } else if ((c.stall += DT) > 1.6) c.alive = false;
+      if (c.prog < -6) c.alive = false;
+      if (c.lap === null && c.prog >= N) { c.lap = t; liveLap = Math.min(liveLap ?? 1e9, t); }
+    };
+
+    const endGen = () => {
+      cars.forEach((c) => (c.fit = Math.max(0, c.maxP)));
+      cars.sort((a, b) => b.fit - a.fit);
+      const top = cars[0], laps = cars.filter((c) => c.lap !== null).map((c) => c.lap);
+      if (top.fit >= bestFit) { bestFit = top.fit; bestLine = top.path.slice(); }
+      const prevLap = bestLap;
+      if (laps.length) bestLap = Math.min(bestLap ?? 1e9, ...laps);
+      const pct = Math.round((top.fit / N) * 100);
+      if (bestLap !== null && prevLap === null) setLog(`Gen ${gen}: first full lap, in ${bestLap.toFixed(1)}s. Survival solved, now it chases speed.`);
+      else if (bestLap !== null && bestLap < prevLap - 0.05) setLog(`Gen ${gen}: new best lap, ${bestLap.toFixed(1)}s. Each generation keeps what worked.`);
+      else if (bestLap !== null) setLog(`Gen ${gen}: ${laps.length} of ${P} cars finish a lap. The racing line is emerging.`);
+      else if (pct >= 50) setLog(`Gen ${gen}: ${pct}% of a lap. It's learning to brake and turn.`);
+      else if (gen === 1) setLog(`Gen 1: almost everyone crashes. The best ${ELITE} survive and mutate.`);
+      else setLog(`Gen ${gen}: best car made ${pct}% of a lap. Keep the best, mutate the rest.`);
+      const elite = cars.slice(0, ELITE).map((c) => c.b), parents = cars.slice(0, 10).map((c) => c.b);
+      const sigma = bestLap !== null ? 0.12 : 0.3;
+      const next = elite.slice();
+      while (next.length < P) {
+        const a = parents[(Math.random() ** 2 * parents.length) | 0], b = parents[(Math.random() ** 2 * parents.length) | 0];
+        next.push(Float32Array.from(a, (w, i) => (Math.random() < 0.5 ? w : b[i]) + (Math.random() < 0.35 ? gauss() * sigma : 0)));
+      }
+      gen++; spawn(next);
+    };
+
+    const setLog = (s) => { log = s; if (hud.log) hud.log.textContent = s; };
+
+    // ---------- drawing ----------
+    let Wd = 0, Ht = 0, dpr = 1, sc = 1, ox = 0, oy = 0, bg = null;
+    const X = (x) => ox + x * sc, Y = (y) => oy + y * sc;
+    const resize = () => {
+      const r = cv.getBoundingClientRect(); Wd = r.width; Ht = r.height; dpr = Math.min(2, devicePixelRatio || 1);
+      cv.width = Wd * dpr; cv.height = Ht * dpr;
+      const mobile = Wd <= 860, hudH = $(".hud") ? $(".hud").offsetHeight : 0;
+      let bx, by, bw, bh;
+      if (mobile) { const note = $(".hero__note"), top = note ? note.getBoundingClientRect().bottom - r.top + 28 : Ht * 0.55; bx = 12; bw = Wd - 24; by = top; bh = Math.max(120, Ht - hudH - 44 - top); }
+      else {
+        // keep the track clear of the headline and copy, and above the HUD
+        let tr = Wd * 0.4;
+        $$(".hero__title .line > span, .hero__lede, .hero__cta .btn").forEach((el) => { tr = Math.max(tr, el.getBoundingClientRect().right - r.left); });
+        const hud = $(".hud"), hudTop = hud ? hud.getBoundingClientRect().top - r.top : Ht;
+        bx = tr + 24; bw = Wd - Math.max(24, (Wd - 1320) / 4) - bx; by = Math.max(96, Ht * 0.1);
+        bh = Math.max(Ht * 0.42, hudTop - 20 - by);
+      }
+      sc = Math.min(bw / TW, bh / TH); ox = bx + (bw - TW * sc) / 2; oy = by + (bh - TH * sc) / 2;
+      // static layer
+      bg = document.createElement("canvas"); bg.width = cv.width; bg.height = cv.height;
+      const g = bg.getContext("2d"); g.scale(dpr, dpr);
+      g.fillStyle = "rgba(241,239,233,0.07)";
+      for (let x = 12; x < Wd; x += 28) for (let y = 12; y < Ht; y += 28) g.fillRect(x, y, 1, 1);
+      const loop = () => { g.beginPath(); C.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); g.closePath(); };
+      g.lineJoin = "round"; g.lineCap = "round";
+      loop(); g.strokeStyle = "rgba(241,239,233,0.28)"; g.lineWidth = 2 * W * sc + 2; g.stroke();
+      loop(); g.strokeStyle = "#0c0d10"; g.lineWidth = 2 * W * sc; g.stroke();
+      loop(); g.strokeStyle = "rgba(241,239,233,0.07)"; g.lineWidth = 1; g.setLineDash([4, 7]); g.stroke(); g.setLineDash([]);
+      // start line + sector marks
+      [[0, "START"], [N / 3, "S2"], [(2 * N) / 3, "S3"]].forEach(([i, lab], k) => {
+        const p = C[i | 0], q = C[((i | 0) + 2) % N], a = Math.atan2(q[1] - p[1], q[0] - p[0]) + Math.PI / 2;
+        g.strokeStyle = k ? "rgba(241,239,233,0.3)" : "#ff5a1f"; g.lineWidth = k ? 1 : 2;
+        g.beginPath(); g.moveTo(X(p[0] + Math.cos(a) * W), Y(p[1] + Math.sin(a) * W)); g.lineTo(X(p[0] - Math.cos(a) * W), Y(p[1] - Math.sin(a) * W)); g.stroke();
+        g.fillStyle = k ? "rgba(241,239,233,0.4)" : "#ff5a1f"; g.font = "500 10px 'JetBrains Mono', monospace";
+        g.fillText(lab, X(p[0] + Math.cos(a) * (W + 0.025)) - 12, Y(p[1] + Math.sin(a) * (W + 0.025)) + 3);
+      });
+    };
+
+    const draw = () => {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+      if (bg) ctx.drawImage(bg, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      if (bestLine && bestLine.length > 2) {
+        ctx.beginPath(); bestLine.forEach((p, i) => (i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))));
+        ctx.strokeStyle = "rgba(255,90,31,0.32)"; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+      for (const c of cars) {
+        if (c.trail.length > 1) {
+          ctx.beginPath(); c.trail.forEach((p, i) => (i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))));
+          ctx.strokeStyle = c.champ ? "rgba(255,90,31,0.7)" : c.alive ? "rgba(124,196,255,0.35)" : "rgba(241,239,233,0.08)"; ctx.lineWidth = c.champ ? 2 : 1.2; ctx.stroke();
+        }
+        if (!c.alive) {
+          if (c.crash) { const x = X(c.crash[0]), y = Y(c.crash[1]); ctx.strokeStyle = "rgba(255,90,31,0.35)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - 3, y - 3); ctx.lineTo(x + 3, y + 3); ctx.moveTo(x + 3, y - 3); ctx.lineTo(x - 3, y + 3); ctx.stroke(); }
+          continue;
+        }
+        const x = X(c.x), y = Y(c.y), s = Math.max(4, sc * 0.016);
+        ctx.save(); ctx.translate(x, y); ctx.rotate(c.h);
+        if (c.champ) { ctx.shadowColor = "#ff5a1f"; ctx.shadowBlur = 14; }
+        ctx.fillStyle = c.champ ? "#ff5a1f" : "#f1efe9";
+        ctx.beginPath(); ctx.moveTo(s, 0); ctx.lineTo(-s * 0.8, s * 0.6); ctx.lineTo(-s * 0.5, 0); ctx.lineTo(-s * 0.8, -s * 0.6); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+    };
+
+    // ---------- loop ----------
+    let running = false, visible = true, raf = 0, speed = 2, lastHud = 0, pausedSim = reduce, frame = 0;
+    const tick = (now) => {
+      raf = 0;
+      if (!visible || pausedSim || document.hidden) { running = false; return; }
+      for (let s = 0; s < speed; s++) {
+        let alive = 0;
+        for (const c of cars) if (c.alive) {
+          stepCar(c); alive++;
+          if (c.alive && (frame & 3) === 0) c.path.push([c.x, c.y]);
+        }
+        t += DT; frame++;
+        if (!alive || t > T_GEN) { endGen(); break; }
+      }
+      for (const c of cars) if (c.alive) { c.trail.push([c.x, c.y]); if (c.trail.length > 26) c.trail.shift(); genBest = Math.max(genBest, c.maxP); }
+      draw();
+      if (now - lastHud > 180) {
+        lastHud = now;
+        if (hud.gen) hud.gen.textContent = String(gen).padStart(2, "0");
+        if (hud.alive) hud.alive.textContent = `${cars.filter((c) => c.alive).length}/${P}`;
+        if (hud.best) { const p = genBest / N; hud.best.textContent = p >= 1 ? `Lap ${Math.floor(p) + 1}` : `${Math.round(p * 100)}%`; }
+        if (hud.lap) hud.lap.textContent = liveLap !== null ? `${liveLap.toFixed(1)}s` : "--";
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const go = () => { if (!running && !pausedSim) { running = true; raf = requestAnimationFrame(tick); } };
+
+    resize(); reset(); draw();
+    document.fonts && document.fonts.ready.then(() => { resize(); draw(); });
+    if (reduce) setLog("Animation is paused because your device prefers reduced motion. Press Play animations at the bottom of the page to watch it learn.");
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { resize(); draw(); }, 150); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) go(); }, { threshold: 0.05 }).observe(cv);
+    document.addEventListener("visibilitychange", go);
+    const sp = $("[data-sim-speed]"), rs = $("[data-sim-reset]");
+    sp && sp.addEventListener("click", () => { speed = speed === 2 ? 8 : 2; sp.setAttribute("aria-pressed", speed === 8); });
+    rs && rs.addEventListener("click", () => { reset(); draw(); go(); });
+    go();
+    return { setPaused: (p) => { pausedSim = p; if (!p) go(); } };
+  })();
+  setPaused(paused);
 })();
 
-/* ---------- Book a call: enquiry form in the closing section ----------
+/* ---------- Book a free consult: enquiry form in #contact ----------
    ENDPOINT: the Google Apps Script web app URL (ends in /exec) that appends each enquiry to a
-   Google Sheet. Setup steps are in scripts/booking-sheet.gs. Until it is set, submitting shows
-   an error asking people to email EMAIL instead.
+   Google Sheet. Setup steps are in scripts/booking-sheet.gs. Field names (name, email, company,
+   phone, interest, message) match the sheet's columns.
    SCHEDULER: optional booking link (Cal.com, Calendly). If set, the thank-you screen offers it. */
 (() => {
-  const BOOKING = { ENDPOINT: "https://script.google.com/macros/s/AKfycbxNNNMUVvoPrtxBpuynyxLYgFzRoYu3mjOHvbOGjoDYb7d7pGmWXeYQ_QqKLoKGpPwY/exec", EMAIL: "hello@quavium.com", SCHEDULER: "" };
+  const BOOKING = { ENDPOINT: "https://script.google.com/macros/s/AKfycbxNNNMUVvoPrtxBpuynyxLYgFzRoYu3mjOHvbOGjoDYb7d7pGmWXeYQ_QqKLoKGpPwY/exec", EMAIL: "hello@quavium.com", SCHEDULER: "https://calendar.app.google/yBasuK3fWG56qXqf8" };
   const host = document.getElementById("book");
   if (!host) return;
 
   const opt = (list) => list.map((v) => `<option>${v}</option>`).join("");
-  const dlg = host;
-  dlg.innerHTML = `
+  host.innerHTML = `
     <form class="book__form" novalidate>
       <div class="book__step" data-step="form">
         <div class="book__grid">
@@ -313,25 +401,25 @@
           <label><span>Work email</span><input name="email" type="email" autocomplete="email" required /></label>
           <label><span>Company</span><input name="company" autocomplete="organization" required /></label>
           <label><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel" /></label>
-          <label class="book__wide"><span>What are you looking for?</span><select name="interest" required><option value="">Choose one</option>${opt(["Evaluation tasks", "Expert judgments", "Reference solutions", "Tooling", "Not sure yet"])}</select></label>
-          <label class="book__wide"><span>A few words about the project</span><textarea name="message" rows="3" required></textarea></label>
+          <label class="book__wide"><span>What are you looking for?</span><select name="interest" required><option value="">Choose one</option>${opt(["Model training", "A custom model or tool", "My free automation", "An agentic workflow", "Data collection or cleaning", "Evaluation sets", "Hard tasks for an AI team", "Not sure yet"])}</select></label>
+          <label class="book__wide"><span>What's slowing you down? A few words is fine.</span><textarea name="message" rows="4" required></textarea></label>
         </div>
         <label class="book__check"><input type="checkbox" name="consent" required /><span>I agree that Quavium AI may contact me about this enquiry, as described in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
         <input type="text" name="_gotcha" class="book__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <p class="book__err" role="alert" hidden></p>
-        <button type="submit" class="btn btn--primary btn--lg btn--block">Send request <span class="btn__arrow">→</span></button>
+        <button type="submit" class="btn btn--accent btn--lg btn--block">Book my free consult <span class="btn__arrow">→</span></button>
       </div>
       <div class="book__step" data-step="done" hidden>
-        <p class="eyebrow">Request received</p>
+        <p class="eyebrow-sm">Request received</p>
         <h2>Thanks, <span class="serif" data-name>we'll be in touch.</span></h2>
-        <p class="book__lede" data-done-msg>We'll reply within one business day to set up a time.</p>
-        <a class="btn btn--primary btn--lg" data-sched hidden target="_blank" rel="noopener">Pick a time now <span class="btn__arrow">→</span></a>
+        <p class="book__lede">We'll reply within one business day to set up a time.</p>
+        <a class="btn btn--accent btn--lg" data-sched hidden target="_blank" rel="noopener">Pick a time now <span class="btn__arrow">→</span></a>
       </div>
     </form>`;
 
-  const form = dlg.querySelector("form"), err = dlg.querySelector(".book__err");
-  const stepForm = dlg.querySelector('[data-step="form"]'), stepDone = dlg.querySelector('[data-step="done"]');
-
+  const form = host.querySelector("form"), err = host.querySelector(".book__err");
+  if (host.dataset.interest) { const sel = form.querySelector('select[name="interest"]'); if (sel) sel.value = host.dataset.interest; }
+  const stepForm = host.querySelector('[data-step="form"]'), stepDone = host.querySelector('[data-step="done"]');
   form.addEventListener("input", (e) => e.target.classList.remove("invalid"));
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -344,7 +432,6 @@
     });
     if (bad) { err.textContent = "Please fill in the highlighted fields."; err.hidden = false; bad.focus(); return; }
     err.hidden = true;
-
     const fd = new FormData(form); fd.delete("_gotcha");
     const data = Object.fromEntries(fd.entries());
     data.consent = "yes"; data.page = location.href; data.submitted_at = new Date().toISOString();
@@ -354,15 +441,14 @@
       if (!BOOKING.ENDPOINT) throw new Error("no endpoint");
       // Apps Script doesn't send CORS headers, so post as plain text without reading the reply.
       await fetch(BOOKING.ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
-      dlg.querySelector("[data-name]").textContent = `${data.name.trim().split(/\s+/)[0]}.`;
-      const s = dlg.querySelector("[data-sched]");
-      if (BOOKING.SCHEDULER) { s.href = BOOKING.SCHEDULER; s.hidden = false; }
-      stepForm.hidden = true; stepDone.hidden = false;
-      form.reset();
+      host.querySelector("[data-name]").textContent = `${data.name.trim().split(/\s+/)[0]}.`;
+      const s = host.querySelector("[data-sched]");
+      if (BOOKING.SCHEDULER) { s.href = BOOKING.SCHEDULER; s.hidden = false; host.querySelector(".book__lede").textContent = "Last step: pick a time for your free consult."; }
+      stepForm.hidden = true; stepDone.hidden = false; form.reset();
     } catch (x) {
       err.textContent = `Something went wrong. Please try again, or email ${BOOKING.EMAIL}.`; err.hidden = false;
     } finally {
-      btn.disabled = false; btn.firstChild.textContent = "Send request ";
+      btn.disabled = false; btn.firstChild.textContent = "Book my free consult ";
     }
   });
 })();
