@@ -346,6 +346,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .footer__name b { color: var(--paper); font-weight: 600; }
 .footer__links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 14px; color: var(--mute); }
 .footer__links a:hover { color: var(--paper); }
+.footer__links { align-items: flex-start; }
+.footer__contact { display: flex; flex-direction: column; gap: 6px; }
+.footer__email { font-size: 13px; color: var(--mute-2); }
+.contact__points { margin: 22px 0 0; padding: 0 4px; color: var(--mute); }
 .footer__row--small { font-size: 13px; color: var(--mute-2); }
 
 /* ---------- legal pages ---------- */
