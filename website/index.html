@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=41" />
+  <link rel="stylesheet" href="styles.css?v=42" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://quavium.com/#org", "name": "Quavium AI", "url": "https://quavium.com/", "logo": "https://quavium.com/assets/icon-512.png", "image": "https://quavium.com/assets/og.png", "email": "hello@quavium.com", "description": "Quavium AI trains and creates custom AI models and tools, and builds AI agents and automations for businesses and AI teams.", "address": {"@type": "PostalAddress", "addressRegion": "BC", "addressCountry": "CA"}, "areaServed": [{"@type": "City", "name": "Vancouver"}, {"@type": "AdministrativeArea", "name": "British Columbia"}, {"@type": "Country", "name": "Canada"}, "Worldwide"], "knowsAbout": ["Custom AI model training", "Fine-tuning", "Reinforcement learning", "Model distillation", "AI agents", "AI automation", "Self-hosted AI models", "Evaluation sets", "Data collection and cleaning", "Adversarial task design"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI automation", "url": "https://quavium.com/ai-automation/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI agent development", "url": "https://quavium.com/ai-agents/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Custom AI models and tools", "url": "https://quavium.com/custom-models/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Custom AI model training and fine-tuning", "url": "https://quavium.com/model-training/"}}]}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://quavium.com/#site", "name": "Quavium AI", "url": "https://quavium.com/", "publisher": {"@id": "https://quavium.com/#org"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do we actually need a custom model?", "acceptedAnswer": {"@type": "Answer", "text": "Often you don't, at least not yet. Most problems are solved by a good automation or agent. We only recommend training when the tests show the simpler options can't reach your accuracy, cost or speed targets."}}, {"@type": "Question", "name": "What does the free automation include?", "acceptedAnswer": {"@type": "Answer", "text": "One working automation that we can build in about a day, chosen with you during the consult. It's yours to keep, with no obligation to work with us after."}}, {"@type": "Question", "name": "What's the difference between training and RAG?", "acceptedAnswer": {"@type": "Answer", "text": "Retrieval (RAG) hands a model the right documents at the right time. Training changes how the model behaves: how it classifies, decides and formats. Many systems use both."}}, {"@type": "Question", "name": "We don't have much data. Can you still help?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We can clean what you have, set up processes to collect more and come back when there's enough, or provide the data ourselves."}}, {"@type": "Question", "name": "Where does the model run?", "acceptedAnswer": {"@type": "Answer", "text": "Wherever you need it: your cloud, your own servers, or a provider you choose. We can also keep an existing open model on your infrastructure if privacy is the main concern."}}, {"@type": "Question", "name": "Do you work with AI labs too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We design hard evaluation tasks, write expert judgments and reference solutions, and grade agent trajectories for teams building models."}}]}</script>
@@ -273,18 +273,23 @@
       <div class="wrap proof__grid">
         <div class="proof__media">
           <div class="frame">
-            <video data-lazy-video muted loop playsinline preload="none" poster="assets/media/rl-agent-poster.jpg" aria-label="Footage of a race car driven by a reinforcement learning agent">
-              <source data-src="assets/media/rl-agent.mp4" type="video/mp4" />
-            </video>
-            <div class="frame__tag"><i class="dot dot--live"></i><span class="mono">RL AGENT · NO HUMAN INPUT</span></div>
+            <video data-runs-video muted playsinline preload="none" poster="assets/media/runs/run1.jpg" aria-label="Footage of a race car driven by a reinforcement learning agent, from early crashes to a finished lap"></video>
+            <div class="frame__tag"><i class="dot dot--live"></i><span class="mono" data-run-tag>EARLY RUN</span><span class="mono frame__tag-sep">·</span><span class="mono">NO HUMAN INPUT</span></div>
             <div class="frame__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           </div>
-          <p class="proof__cap mono">Real footage. Built in-house by our engineering team.</p>
+          <ol class="runs" data-runs aria-label="Training runs">
+              <li><button type="button" class="run is-on" data-run="assets/media/runs/run1.mp4" data-poster="assets/media/runs/run1.jpg" data-tag="EARLY RUN" aria-pressed="true"><span class="run__t">Off the track in seconds</span><span class="run__bar" style="--p:7%"><i></i></span><span class="run__d mono">0:05</span></button></li>
+              <li><button type="button" class="run" data-run="assets/media/runs/run2.mp4" data-poster="assets/media/runs/run2.jpg" data-tag="EARLY RUN" aria-pressed="false"><span class="run__t">Crashes at the first bend</span><span class="run__bar" style="--p:20%"><i></i></span><span class="run__d mono">0:14</span></button></li>
+              <li><button type="button" class="run" data-run="assets/media/runs/run3.mp4" data-poster="assets/media/runs/run3.jpg" data-tag="LEARNING" aria-pressed="false"><span class="run__t">Gets further, then crashes</span><span class="run__bar" style="--p:29%"><i></i></span><span class="run__d mono">0:20</span></button></li>
+              <li><button type="button" class="run" data-run="assets/media/runs/run4.mp4" data-poster="assets/media/runs/run4.jpg" data-tag="LATER RUN" aria-pressed="false"><span class="run__t">Most of the lap</span><span class="run__bar" style="--p:80%"><i></i></span><span class="run__d mono">0:57</span></button></li>
+              <li><button type="button" class="run run--final" data-run="assets/media/runs/run5.mp4" data-poster="assets/media/runs/run5.jpg" data-tag="FINAL RUN" aria-pressed="false"><span class="run__t">Crosses the finish line</span><span class="run__bar" style="--p:100%"><i></i></span><span class="run__d mono">1:11</span></button></li>
+          </ol>
+          <p class="proof__cap mono">Real runs, played in order. Built in-house by our engineering team.</p>
         </div>
         <div class="proof__copy">
           <p class="label">Proof it learns</p>
           <h2 id="proof-title" class="h2">Nobody taught it <span class="serif">how to take a corner.</span></h2>
-          <p>Our team trained this driver with reinforcement learning. It was never shown a racing line. It got a reward for progress, a penalty for crashing, and a great many attempts. What you see is what it worked out for itself.</p>
+          <p>Our team trained this driver with reinforcement learning. It was never shown a racing line. It got a reward for progress and a penalty for crashing, and it crashed a lot. These are real runs from its training, from leaving the track within seconds to finishing the full lap on its own.</p>
           <p>The simulation at the top of this page runs the same idea, live in your browser. Point it at a business process instead of a race track, and the reward becomes the outcome you care about: a correct decision, a faster resolution, a lower cost.</p>
           <ul class="proof__facts">
             <li><span class="mono">METHOD</span>Reinforcement learning</li>
@@ -465,6 +470,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=41" defer></script>
+  <script src="script.js?v=42" defer></script>
 </body>
 </html>

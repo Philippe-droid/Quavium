@@ -31,7 +31,7 @@ Manufacturing, logistics, healthcare, finance, insurance, government, defence, l
 - Paladin: a team of AI agents that runs outbound prospecting.
 - Built to Qualify: instant job estimates for trades businesses, embedded on their websites.
 - Evolve Branding: lead generation and sales automation for a Vancouver branding and marketing agency.
-- An RL race driver: a driving agent trained from scratch with reinforcement learning.
+- An RL race driver: a driving agent trained from scratch with reinforcement learning. Its early runs crashed within seconds; it learned to finish the full lap on its own.
 
 ## Location and service area
 
