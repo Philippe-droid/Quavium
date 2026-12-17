@@ -393,7 +393,7 @@
           <label><span>Work email</span><input name="email" type="email" autocomplete="email" required /></label>
           <label><span>Company</span><input name="company" autocomplete="organization" required /></label>
           <label><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel" /></label>
-          <label class="book__wide"><span>What are you looking for?</span><select name="interest" required><option value="">Choose one</option>${opt(["My free automation", "An agentic workflow", "Model training", "A custom model or tool", "Data collection or cleaning", "Evaluation sets", "Hard tasks for an AI team", "Not sure yet"])}</select></label>
+          <label class="book__wide"><span>What are you looking for?</span><select name="interest" required><option value="">Choose one</option>${opt(["Model training", "A custom model or tool", "My free automation", "An agentic workflow", "Data collection or cleaning", "Evaluation sets", "Hard tasks for an AI team", "Not sure yet"])}</select></label>
           <label class="book__wide"><span>What's slowing you down? A few words is fine.</span><textarea name="message" rows="4" required></textarea></label>
         </div>
         <label class="book__check"><input type="checkbox" name="consent" required /><span>I agree that Quavium AI may contact me about this enquiry, as described in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
