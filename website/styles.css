@@ -300,8 +300,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .contact { padding: clamp(100px, 13vw, 170px) 0; background: var(--ink-2); border-top: 1px solid var(--line); }
 .contact__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
 .contact__copy > p:not(.label) { color: var(--mute); font-size: 17px; margin: 24px 0 0; max-width: 480px; }
-.contact__cta { margin-top: 30px; }
-.contact__copy > p.contact__or { font-size: 14px; margin-top: 14px; color: var(--mute-2); }
 .contact__list { list-style: none; margin: 34px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .contact__list li { display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .contact__list .mono { color: var(--mute-2); font-size: 10px; padding-top: 4px; }

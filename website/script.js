@@ -399,7 +399,7 @@
         <label class="book__check"><input type="checkbox" name="consent" required /><span>I agree that Quavium AI may contact me about this enquiry, as described in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
         <input type="text" name="_gotcha" class="book__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <p class="book__err" role="alert" hidden></p>
-        <button type="submit" class="btn btn--accent btn--lg btn--block">Send my enquiry <span class="btn__arrow">→</span></button>
+        <button type="submit" class="btn btn--accent btn--lg btn--block">Book my free consult <span class="btn__arrow">→</span></button>
       </div>
       <div class="book__step" data-step="done" hidden>
         <p class="eyebrow-sm">Request received</p>
@@ -434,12 +434,12 @@
       await fetch(BOOKING.ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
       host.querySelector("[data-name]").textContent = `${data.name.trim().split(/\s+/)[0]}.`;
       const s = host.querySelector("[data-sched]");
-      if (BOOKING.SCHEDULER) { s.href = BOOKING.SCHEDULER; s.hidden = false; }
+      if (BOOKING.SCHEDULER) { s.href = BOOKING.SCHEDULER; s.hidden = false; host.querySelector(".book__lede").textContent = "Last step: pick a time for your free consult."; }
       stepForm.hidden = true; stepDone.hidden = false; form.reset();
     } catch (x) {
       err.textContent = `Something went wrong. Please try again, or email ${BOOKING.EMAIL}.`; err.hidden = false;
     } finally {
-      btn.disabled = false; btn.firstChild.textContent = "Send my enquiry ";
+      btn.disabled = false; btn.firstChild.textContent = "Book my free consult ";
     }
   });
 })();
