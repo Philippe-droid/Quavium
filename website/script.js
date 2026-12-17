@@ -38,7 +38,7 @@
   /* ---------- reveals ---------- */
   requestAnimationFrame(() => { const h = $(".hero"); h && h.classList.add("is-in"); });
   const revObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); revObs.unobserve(e.target); } }), { threshold: 0.2 });
-  $$(".why__item").forEach((el) => revObs.observe(el));
+  $$(".why__item, [data-pyr]").forEach((el) => revObs.observe(el));
 
   /* ---------- statement: words light up as you scroll ---------- */
   const st = $("[data-words]");
@@ -83,11 +83,11 @@
       if (!sticky()) return;
       const r = ladder.getBoundingClientRect();
       const p = clamp(-r.top / (r.height - innerHeight), 0, 0.999);
-      set(Math.floor(p * 3));
+      set(Math.floor(p * M.length));
     };
     rungs.forEach((r, i) => $("button", r).addEventListener("click", () => {
       if (sticky()) {
-        const top = ladder.offsetTop + (ladder.offsetHeight - innerHeight) * ((i + 0.5) / 3);
+        const top = ladder.offsetTop + (ladder.offsetHeight - innerHeight) * ((i + 0.5) / M.length);
         scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
       } else set(i);
     }));
