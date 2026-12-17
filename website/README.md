@@ -24,7 +24,7 @@ Content rules (updated Dec 2026): demos, interactive visuals and team work examp
 
 Where submissions go is set in the `BOOKING` object near the bottom of `script.js`:
 - `ENDPOINT`: the Google Apps Script web app URL that saves each enquiry to a Google Sheet (and can email you). Setup steps are at the top of `scripts/booking-sheet.gs`. Until it is set, submitting shows an error asking people to email `hello@quavium.com`.
-- `SCHEDULER`: optional Cal.com or Calendly link, offered on the thank-you screen.
+- `SCHEDULER`: the Google Calendar booking page (https://calendar.app.google/yBasuK3fWG56qXqf8), offered on the thank-you screen. Every "Book a free consult" button and the "Pick a time" button in the contact section open the same link in a new tab.
 
 Before launch: have the privacy policy and terms reviewed, and add the legal company name and governing law. Add the social share image (`assets/og.png`, 1200×630).
 

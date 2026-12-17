@@ -380,7 +380,7 @@
    phone, interest, message) match the sheet's columns.
    SCHEDULER: optional booking link (Cal.com, Calendly). If set, the thank-you screen offers it. */
 (() => {
-  const BOOKING = { ENDPOINT: "https://script.google.com/macros/s/AKfycbxNNNMUVvoPrtxBpuynyxLYgFzRoYu3mjOHvbOGjoDYb7d7pGmWXeYQ_QqKLoKGpPwY/exec", EMAIL: "hello@quavium.com", SCHEDULER: "" };
+  const BOOKING = { ENDPOINT: "https://script.google.com/macros/s/AKfycbxNNNMUVvoPrtxBpuynyxLYgFzRoYu3mjOHvbOGjoDYb7d7pGmWXeYQ_QqKLoKGpPwY/exec", EMAIL: "hello@quavium.com", SCHEDULER: "https://calendar.app.google/yBasuK3fWG56qXqf8" };
   const host = document.getElementById("book");
   if (!host) return;
 
@@ -399,7 +399,7 @@
         <label class="book__check"><input type="checkbox" name="consent" required /><span>I agree that Quavium AI may contact me about this enquiry, as described in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
         <input type="text" name="_gotcha" class="book__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <p class="book__err" role="alert" hidden></p>
-        <button type="submit" class="btn btn--accent btn--lg btn--block">Book my free consult <span class="btn__arrow">→</span></button>
+        <button type="submit" class="btn btn--accent btn--lg btn--block">Send my enquiry <span class="btn__arrow">→</span></button>
       </div>
       <div class="book__step" data-step="done" hidden>
         <p class="eyebrow-sm">Request received</p>
@@ -439,7 +439,7 @@
     } catch (x) {
       err.textContent = `Something went wrong. Please try again, or email ${BOOKING.EMAIL}.`; err.hidden = false;
     } finally {
-      btn.disabled = false; btn.firstChild.textContent = "Book my free consult ";
+      btn.disabled = false; btn.firstChild.textContent = "Send my enquiry ";
     }
   });
 })();
