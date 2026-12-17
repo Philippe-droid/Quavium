@@ -38,7 +38,7 @@
   /* ---------- reveals ---------- */
   requestAnimationFrame(() => { const h = $(".hero"); h && h.classList.add("is-in"); });
   const revObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); revObs.unobserve(e.target); } }), { threshold: 0.2 });
-  $$(".why__item, [data-pyr]").forEach((el) => revObs.observe(el));
+  $$(".why__item").forEach((el) => revObs.observe(el));
 
   /* ---------- statement: words light up as you scroll ---------- */
   const st = $("[data-words]");
