@@ -3,188 +3,458 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quavium AI | Expert data for training and testing AI</title>
-  <meta name="description" content="Industry experts write the tasks, judgments and solutions that show where models fall short and help them improve." />
-  <meta property="og:title" content="Quavium AI | Expert data for training and testing AI" />
-  <meta property="og:description" content="Industry experts write the tasks, judgments and solutions that show where models fall short and help them improve." />
+  <title>Quavium AI | Automation, AI agents and custom-trained models</title>
+  <meta name="description" content="Quavium AI builds automations, agentic workflows and custom-trained models for businesses. We start small, prove it works, and only train a model when nothing simpler will do. Free consults come with a working automation." />
+  <meta property="og:title" content="Quavium AI | Make AI do the job. Then make it yours." />
+  <meta property="og:description" content="Automations, agentic workflows and custom-trained models, built around how your business actually works." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://quavium.com/" />
   <meta property="og:image" content="https://quavium.com/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#07090a" />
+  <meta name="theme-color" content="#08090b" />
   <link rel="icon" href="assets/favicon.ico" sizes="any" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=40" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"Quavium AI","url":"https://quavium.com","email":"hello@quavium.com","description":"Expert data for training and testing AI."}
+  {"@context":"https://schema.org","@type":"Organization","name":"Quavium AI","url":"https://quavium.com","email":"hello@quavium.com","areaServed":"Worldwide","address":{"@type":"PostalAddress","addressRegion":"BC","addressCountry":"CA"},"description":"Automation, agentic workflows and custom-trained AI models for businesses."}
   </script>
 </head>
 <body>
-  <!-- BOOK A CALL: every "Book a call" button scrolls to the enquiry form in #contact, built in script.js (BOOKING config at the top of the booking section). -->
-  
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
   <header class="nav" id="top">
-    <div class="nav__inner container">
-      <a href="#top" class="logo" aria-label="Quavium AI home"><img src="assets/brand/quavium-logo-on-dark.svg" alt="Quavium" width="123" height="24" /></a>
+    <div class="nav__inner">
+      <a href="#top" class="logo" aria-label="Quavium AI home">
+        <svg class="logo__mark" viewBox="0 0 93.5 79" aria-hidden="true"><circle cx="39.5" cy="39.5" r="34" fill="none" stroke="currentColor" stroke-width="11"/><rect x="39.5" y="68" width="54" height="11" class="logo__bar"/></svg>
+        <span class="logo__word">Quavium<em>AI</em></span>
+      </a>
       <nav class="nav__links" aria-label="Main">
-        <a href="#services">What we do</a>
-        <a href="#approach">How we work</a>
-        <a href="#security">Security</a>
-        <a href="#faq">FAQ</a>
+        <a href="#ladder">Approach</a>
+        <a href="#services">Services</a>
+        <a href="#why">Why train</a>
+        <a href="#process">Process</a>
+        <a href="#work">Work</a>
       </nav>
-      <div class="nav__cta">
-        <a href="#contact" class="btn btn--primary btn--sm magnetic">Book a call</a>
-        <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <div class="nav__right">
+        <span class="nav__clock" aria-label="Local time in Vancouver"><i class="dot"></i>Vancouver <b data-clock>--:--</b></span>
+        <a href="#contact" class="btn btn--accent btn--sm magnetic">Book a free consult</a>
+        <button class="nav__burger" aria-label="Open menu" aria-expanded="false" data-burger><span></span><span></span></button>
       </div>
     </div>
-    <div class="nav__mobile" hidden>
-      <a href="#services">What we do</a>
-      <a href="#approach">How we work</a>
-      <a href="#security">Security</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact" class="btn btn--primary">Book a call</a>
+    <div class="nav__sheet" data-sheet>
+      <a href="#ladder">Approach</a><a href="#services">Services</a><a href="#why">Why train</a><a href="#process">Process</a><a href="#work">Work</a><a href="#contact">Book a free consult</a>
     </div>
   </header>
 
-  <main>
-    <!-- ============ HERO ============ -->
-    <section class="hero hero--plain">
-      <canvas class="hero__grid" aria-hidden="true"></canvas>
-      <div class="hero__glow" aria-hidden="true"></div>
-      <div class="container hero__inner">
-        <h1 class="hero__title reveal">
-          Expert data for<br />
-          <span class="serif">training and testing AI.</span>
+  <main id="main">
+
+    <!-- ============ HERO: a live reinforcement-learning simulation ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero__sim" data-sim aria-hidden="true"></canvas>
+      <div class="hero__grain" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <p class="eyebrow reveal"><span class="pill">Automation</span><span class="sep">→</span><span class="pill">Agents</span><span class="sep">→</span><span class="pill pill--hot">Custom models</span></p>
+        <h1 id="hero-title" class="hero__title">
+          <span class="line"><span>Make AI do the job.</span></span>
+          <span class="line"><span class="serif">Then make it yours.</span></span>
         </h1>
-        <p class="hero__sub reveal">
-          Industry experts write the tasks, judgments and solutions that show where models fall short and help them improve.
-        </p>
-        <div class="hero__ctas reveal">
-          <a href="#contact" class="btn btn--primary btn--lg magnetic">Book a call <span class="btn__arrow">→</span></a>
+        <p class="hero__lede reveal">Quavium AI builds automations, agentic workflows and custom-trained models around how your business actually works. We start with the smallest thing that works, and only train a model when nothing simpler will do.</p>
+        <div class="hero__cta reveal">
+          <a href="#contact" class="btn btn--accent btn--lg magnetic">Book a free consult <span class="btn__arrow">→</span></a>
+          <a href="#ladder" class="btn btn--ghost btn--lg">See how we decide</a>
         </div>
+        <p class="hero__note reveal"><i class="dot dot--live"></i>Every free consult comes with one working automation, built for you.</p>
       </div>
+
+      <aside class="hud" aria-label="Simulation readout">
+        <div class="hud__head"><i class="dot dot--live"></i><span>Live: a model learning to drive</span></div>
+        <dl class="hud__grid">
+          <div><dt>Generation</dt><dd data-hud="gen">01</dd></div>
+          <div><dt>Still racing</dt><dd data-hud="alive">28/28</dd></div>
+          <div><dt>Best progress</dt><dd data-hud="best">0%</dd></div>
+          <div><dt>Best lap</dt><dd data-hud="lap">--</dd></div>
+        </dl>
+        <p class="hud__log" data-hud="log">Random policies. Nobody has told them how to drive.</p>
+        <div class="hud__ctrl">
+          <button class="chip" data-sim-speed aria-pressed="false">Speed ×4</button>
+          <button class="chip" data-sim-reset>Restart</button>
+        </div>
+      </aside>
+
+      <a href="#statement" class="hero__scroll" aria-label="Scroll down"><span></span></a>
     </section>
+
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Workflow automation</span><i>✦</i><span>Agentic workflows</span><i>✦</i><span>Supervised fine-tuning</span><i>✦</i><span>Reinforcement learning</span><i>✦</i><span>Evaluation sets</span><i>✦</i><span>Data collection &amp; cleaning</span><i>✦</i><span>Self-hosted models</span><i>✦</i><span>Distillation</span><i>✦</i><span>Voice agents</span><i>✦</i>
+        <span>Workflow automation</span><i>✦</i><span>Agentic workflows</span><i>✦</i><span>Supervised fine-tuning</span><i>✦</i><span>Reinforcement learning</span><i>✦</i><span>Evaluation sets</span><i>✦</i><span>Data collection &amp; cleaning</span><i>✦</i><span>Self-hosted models</span><i>✦</i><span>Distillation</span><i>✦</i><span>Voice agents</span><i>✦</i>
+      </div>
+    </div>
 
     <!-- ============ STATEMENT ============ -->
-    <section class="statement">
-      <div class="container">
-        <p class="statement__text" data-words data-hl="people who do the work.">
-          Models learn from the examples they're given. The best examples come from people who do the work.
-        </p>
+    <section class="statement" id="statement">
+      <div class="wrap">
+        <p class="label">Our belief</p>
+        <p class="statement__text" data-words data-hl="when nothing else will.">Most AI projects stall because they start with the biggest hammer. We start with the smallest tool that works, prove it on your data, and only train a model when nothing else will.</p>
       </div>
     </section>
 
-    <!-- ============ WHAT WE DO ============ -->
-    <section class="plain" id="services">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">What we do</p>
-          <h2>Data that holds up <span class="serif">under expert review.</span></h2>
-        </div>
-        <div class="plain__grid plain__grid--2">
-          <div class="plain__item reveal"><span class="plain__n">01</span><h3>Evaluation tasks</h3><p>Original, challenging problems built around what your model needs to do, each with a clear way to check the answer.</p></div>
-          <div class="plain__item reveal"><span class="plain__n">02</span><h3>Expert judgments</h3><p>Comparisons and scores from people who know the field, with the reasoning behind every call.</p></div>
-          <div class="plain__item reveal"><span class="plain__n">03</span><h3>Reference solutions</h3><p>Complete, worked answers written by experts and ready for your model to learn from.</p></div>
-          <div class="plain__item reveal"><span class="plain__n">04</span><h3>Tooling</h3><p>The environments and pipelines that make our data easy to run, score and plug into your stack.</p></div>
+    <!-- ============ THE LADDER ============ -->
+    <section class="ladder" id="ladder" aria-labelledby="ladder-title">
+      <div class="ladder__sticky">
+        <div class="wrap ladder__grid">
+          <div class="ladder__copy">
+            <p class="label">The Quavium ladder</p>
+            <h2 id="ladder-title" class="h2">Climb only as high <span class="serif">as the problem needs.</span></h2>
+            <p class="ladder__rule">If prompting doesn't work, we build an agent. If the agent doesn't work, we train a model.</p>
+            <ol class="rungs" data-rungs>
+              <li class="rung is-on" data-rung="0">
+                <button type="button"><span class="rung__n">01</span><span class="rung__t">Prompting &amp; automation</span></button>
+                <p>Connect the tools you already use and let a well-prompted model handle the repetitive work: intake, follow-ups, reporting, data entry. Live in days.</p>
+              </li>
+              <li class="rung" data-rung="1">
+                <button type="button"><span class="rung__n">02</span><span class="rung__t">Agentic workflows</span></button>
+                <p>When one prompt isn't enough, we build agents that read, decide and act across several steps and tools, with a person approving anything that matters.</p>
+              </li>
+              <li class="rung" data-rung="2">
+                <button type="button"><span class="rung__n">03</span><span class="rung__t">A model trained for you</span></button>
+                <p>When accuracy, cost or speed still fall short, we train a smaller model on your data with supervised fine-tuning or reinforcement learning, and host it where you choose.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="ladder__viz" aria-hidden="true">
+            <div class="task">
+              <div class="task__head">
+                <span class="mono">TASK</span>
+                <span class="task__name" data-task>Interpreting complex purchase orders</span>
+              </div>
+              <div class="task__rung"><span class="mono">RUNG</span><b data-rung-name>Prompting &amp; automation</b></div>
+              <div class="meters" data-meters>
+                <div class="meter" data-m="acc"><span>Accuracy on your cases</span><i><b></b></i></div>
+                <div class="meter" data-m="cost"><span>Cost per request</span><i><b></b></i></div>
+                <div class="meter" data-m="lat"><span>Response time</span><i><b></b></i></div>
+                <div class="meter" data-m="own"><span>Ownership &amp; control</span><i><b></b></i></div>
+              </div>
+              <p class="task__when"><span class="mono">BEST WHEN</span><span data-when>The task is common, the volume is modest, and a general model already gets it mostly right.</span></p>
+              <p class="task__foot mono">Illustrative. Every project is measured on its own evaluation set.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ HOW WE WORK ============ -->
-    <section class="plain" id="approach">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">How we work</p>
-          <h2>What we hold <span class="serif">ourselves to.</span></h2>
+    <!-- ============ SERVICES ============ -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="label">What we do</p>
+          <h2 id="services-title" class="h2">Six ways we put AI <span class="serif">to work.</span></h2>
+          <p class="head__lede">Most clients start with an automation and grow from there. Some come to us knowing they need a model. Either way, we meet you where you are.</p>
         </div>
-        <div class="plain__grid plain__grid--3">
-          <div class="plain__item reveal"><h3>Experts, not crowds</h3><p>Every task is written and reviewed by people with real experience in the field.</p></div>
-          <div class="plain__item reveal"><h3>Quality over volume</h3><p>We would rather deliver less that you can trust than more that you have to check.</p></div>
-          <div class="plain__item reveal"><h3>Confidential by default</h3><p>What we build for you is yours. It is never reused, resold or shared.</p></div>
+        <ul class="svc" data-svc>
+          <li class="svc__row">
+            <button class="svc__top" type="button" aria-expanded="false"><span class="svc__n">01</span><span class="svc__t">Automation</span><span class="svc__tag">Start here</span><span class="svc__plus" aria-hidden="true"></span></button>
+            <div class="svc__body"><div>
+              <p>The repetitive work that eats your team's week, handled. New enquiries captured and routed, follow-ups sent on time, reports written, records kept in sync across the tools you already pay for.</p>
+              <ul class="ticks"><li>Lead intake and routing</li><li>Follow-ups and reminders</li><li>Reporting and summaries</li><li>Data entry between systems</li></ul>
+            </div></div>
+          </li>
+          <li class="svc__row">
+            <button class="svc__top" type="button" aria-expanded="false"><span class="svc__n">02</span><span class="svc__t">Agentic workflows</span><span class="svc__tag">Multi-step</span><span class="svc__plus" aria-hidden="true"></span></button>
+            <div class="svc__body"><div>
+              <p>Agents that read a request, look things up, make a decision and take the next step, across several tools. You set the rules and the limits. A person approves anything that leaves the building.</p>
+              <ul class="ticks"><li>Inbox and request handling</li><li>Research and qualification</li><li>Document processing</li><li>Human approval built in</li></ul>
+            </div></div>
+          </li>
+          <li class="svc__row">
+            <button class="svc__top" type="button" aria-expanded="false"><span class="svc__n">03</span><span class="svc__t">Custom model training</span><span class="svc__tag svc__tag--hot">SFT · RL</span><span class="svc__plus" aria-hidden="true"></span></button>
+            <div class="svc__body"><div>
+              <p>When general models can't hit the accuracy, cost or speed you need, we train one that can. Supervised fine-tuning to learn from your examples, reinforcement learning to learn from outcomes, and distillation to make it small and fast.</p>
+              <ul class="ticks"><li>Supervised fine-tuning</li><li>Reinforcement learning</li><li>Preference tuning</li><li>Distillation into small models</li><li>Deployment on your infrastructure</li></ul>
+            </div></div>
+          </li>
+          <li class="svc__row">
+            <button class="svc__top" type="button" aria-expanded="false"><span class="svc__n">04</span><span class="svc__t">Data collection &amp; cleaning</span><span class="svc__tag">Foundation</span><span class="svc__plus" aria-hidden="true"></span></button>
+            <div class="svc__body"><div>
+              <p>Good models come from good data. Send us what you have and we clean it. Don't have enough? We set up the processes to collect it and come back when there's enough to train on. Starting from nothing? We can provide it.</p>
+              <ul class="ticks"><li>Cleaning and de-duplication</li><li>Labelling and review</li><li>Collection pipelines</li><li>Expert-written examples</li></ul>
+            </div></div>
+          </li>
+          <li class="svc__row">
+            <button class="svc__top" type="button" aria-expanded="false"><span class="svc__n">05</span><span class="svc__t">Evaluation sets</span><span class="svc__tag">Measure it</span><span class="svc__plus" aria-hidden="true"></span></button>
+            <div class="svc__body"><div>
+              <p>Before we build anything, we agree on what good looks like: the expected behaviour, the quality bar and the response time. Then we turn that into a test set, so every version is measured, not guessed.</p>
+              <ul class="ticks"><li>Expected-behaviour specs</li><li>Quality and latency targets</li><li>Regression tests for every release</li></ul>
+            </div></div>
+          </li>
+          <li class="svc__row">
+            <button class="svc__top" type="button" aria-expanded="false"><span class="svc__n">06</span><span class="svc__t">Hard tasks for AI teams</span><span class="svc__tag">For labs</span><span class="svc__plus" aria-hidden="true"></span></button>
+            <div class="svc__body"><div>
+              <p>For teams building models: we design the hard problems today's frontier models still fail, judge responses the way an expert would, and write the reference solutions that help models improve.</p>
+              <ul class="ticks"><li>Adversarial task design</li><li>Expert judgments and rubrics</li><li>Agent trajectory grading</li><li>Reference solutions</li></ul>
+            </div></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ WHY TRAIN ============ -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="head head--split">
+          <div>
+            <p class="label">Why train a model at all?</p>
+            <h2 id="why-title" class="h2">Six reasons a model <span class="serif">of your own</span> pays off.</h2>
+          </div>
+          <p class="head__lede">A general model is a brilliant generalist. For a narrow job you do thousands of times a day, a specialist usually wins.</p>
         </div>
 
-        <div class="section-head section-head--sub">
-          <h2 class="h2--sm">Working <span class="serif">with us.</span></h2>
+        <div class="why__grid" data-why>
+          <article class="why__item" tabindex="0">
+            <span class="why__n">i.</span>
+            <h3>Higher accuracy</h3>
+            <p>General models struggle with highly specialised, repetitive tasks. Even a small gain in accuracy matters when you process thousands of cases a day.</p>
+            <p class="why__eg"><span class="mono">E.G.</span> Classifying industry documents, spotting manufacturing defects, reading complex purchase orders.</p>
+          </article>
+          <article class="why__item" tabindex="0">
+            <span class="why__n">ii.</span>
+            <h3>Lower running costs</h3>
+            <p>A smaller specialised model can match a frontier model on a narrow task at a fraction of the cost per request. At millions of requests, the savings pay for the training.</p>
+            <p class="why__eg"><span class="mono">E.G.</span> High-volume classification, extraction and routing.</p>
+          </article>
+          <article class="why__item" tabindex="0">
+            <span class="why__n">iii.</span>
+            <h3>Faster responses</h3>
+            <p>Small models answer faster and need less compute, which matters wherever a person or machine is waiting.</p>
+            <p class="why__eg"><span class="mono">E.G.</span> Live customer service, voice agents, industrial automation, transaction processing, embedded systems.</p>
+          </article>
+          <article class="why__item" tabindex="0">
+            <span class="why__n">iv.</span>
+            <h3>Your way of working</h3>
+            <p>Years of operational data hold how your best people decide. Training teaches a model that behaviour. Retrieval can hand a model your documents, but it doesn't change how the model behaves.</p>
+            <p class="why__eg"><span class="mono">E.G.</span> How specialists classify requests, make calls and judge an acceptable output.</p>
+          </article>
+          <article class="why__item" tabindex="0">
+            <span class="why__n">v.</span>
+            <h3>Privacy &amp; sovereignty</h3>
+            <p>Keep sensitive data on infrastructure you control. That matters in healthcare, finance, government and defence.</p>
+            <p class="why__eg why__eg--honest"><span class="mono">STRAIGHT TALK</span> Privacy alone usually calls for self-hosting, not training. An existing open model may be enough, and we'll say so.</p>
+          </article>
+          <article class="why__item" tabindex="0">
+            <span class="why__n">vi.</span>
+            <h3>Ownership &amp; control</h3>
+            <p>Relying entirely on someone else's API exposes you to price changes, retired models, rate limits, shifting behaviour and outages. A model you host is a model you control.</p>
+            <p class="why__eg"><span class="mono">E.G.</span> Stable behaviour release after release, on your schedule.</p>
+          </article>
         </div>
-        <div class="steps__line" aria-hidden="true"><span></span></div>
-        <ol class="plain__grid plain__grid--3 plain__steps" data-steps>
-          <li class="step reveal"><span class="plain__n">01</span><h3>Scope</h3><p>We learn what your model needs to get better at and agree on what good looks like.</p></li>
-          <li class="step reveal"><span class="plain__n">02</span><h3>Pilot</h3><p>We start small, so you can judge the quality of our work before committing to more.</p></li>
-          <li class="step reveal"><span class="plain__n">03</span><h3>Deliver</h3><p>We deliver in your format, on a schedule that suits your team, and refine as we go.</p></li>
+      </div>
+    </section>
+
+    <!-- ============ PROOF: RL AGENT ============ -->
+    <section class="proof" id="proof" aria-labelledby="proof-title">
+      <div class="wrap proof__grid">
+        <div class="proof__media">
+          <div class="frame">
+            <video data-lazy-video muted loop playsinline preload="none" poster="assets/media/rl-agent-poster.jpg" aria-label="Footage of a race car driven by a reinforcement learning agent">
+              <source data-src="assets/media/rl-agent.mp4" type="video/mp4" />
+            </video>
+            <div class="frame__tag"><i class="dot dot--live"></i><span class="mono">RL AGENT · NO HUMAN INPUT</span></div>
+            <div class="frame__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <p class="proof__cap mono">Real footage. Built in-house by our engineering team.</p>
+        </div>
+        <div class="proof__copy">
+          <p class="label">Proof it learns</p>
+          <h2 id="proof-title" class="h2">Nobody taught it <span class="serif">how to take a corner.</span></h2>
+          <p>Our team trained this driver with reinforcement learning. It was never shown a racing line. It got a reward for progress, a penalty for crashing, and a great many attempts. What you see is what it worked out for itself.</p>
+          <p>The simulation at the top of this page runs the same idea, live in your browser. Point it at a business process instead of a race track, and the reward becomes the outcome you care about: a correct decision, a faster resolution, a lower cost.</p>
+          <ul class="proof__facts">
+            <li><span class="mono">METHOD</span>Reinforcement learning</li>
+            <li><span class="mono">SIGNAL</span>Reward for progress, penalty for failure</li>
+            <li><span class="mono">TAKEAWAY</span>Define the outcome, and the model learns the behaviour</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="label">How a project runs</p>
+          <h2 id="process-title" class="h2">Four steps, <span class="serif">no guesswork.</span></h2>
+        </div>
+        <div class="steps" data-steps>
+          <div class="steps__line" aria-hidden="true"><span></span></div>
+          <article class="step">
+            <span class="step__n">01</span>
+            <h3>Consultation</h3>
+            <p>Do you actually need a model? Where in the business can AI save money? Do you have the data, and a way to keep collecting it?</p>
+          </article>
+          <article class="step">
+            <span class="step__n">02</span>
+            <h3>Evaluations</h3>
+            <p>We agree on the expected behaviour, the quality bar and the response time, and turn them into a test set before any building starts.</p>
+          </article>
+          <article class="step">
+            <span class="step__n">03</span>
+            <h3>Train &amp; deploy</h3>
+            <p>We build at the lowest rung that passes the tests, whether that's an automation, an agent or a trained model, then ship it where you need it.</p>
+          </article>
+          <article class="step">
+            <span class="step__n">04</span>
+            <h3>Maintain</h3>
+            <p>We watch quality in production, retrain as your data grows, and re-run the tests on every change.</p>
+          </article>
+        </div>
+
+        <div class="data">
+          <p class="label">Step one, the data question</p>
+          <div class="data__paths">
+            <div class="path"><span class="path__q">You have the data</span><span class="path__a">You send it, and we clean it, structure it and make it ready to train on.</span></div>
+            <div class="path"><span class="path__q">You have some data</span><span class="path__a">We set up the processes to collect it, then come back in about six months to train.</span></div>
+            <div class="path"><span class="path__q">You have none</span><span class="path__a">We provide the data, collected or written by people who know the field.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="head head--split">
+          <div>
+            <p class="label">Built by our team</p>
+            <h2 id="work-title" class="h2">Systems we've <span class="serif">already shipped.</span></h2>
+          </div>
+          <p class="head__lede">Our team designed, built and runs these systems. The same people will build yours.</p>
+        </div>
+        <ol class="work__list" data-work>
+          <li class="work__row">
+            <span class="work__n">01</span>
+            <span class="work__name">Douzepers</span>
+            <span class="work__what">An operating system for agencies, where AI agents draft replies, prep meetings and capture requests, and a person approves every outward step.</span>
+            <span class="work__kind">Agentic workflows</span>
+          </li>
+          <li class="work__row">
+            <span class="work__n">02</span>
+            <span class="work__name">Paladin</span>
+            <span class="work__what">A team of AI agents that runs outbound prospecting, from finding leads to drafting first messages.</span>
+            <span class="work__kind">AI agents</span>
+          </li>
+          <li class="work__row">
+            <span class="work__n">03</span>
+            <span class="work__name">Built to Qualify</span>
+            <span class="work__what">Instant job estimates for trades businesses, embedded right on their own website.</span>
+            <span class="work__kind">Automation</span>
+          </li>
+          <li class="work__row">
+            <span class="work__n">04</span>
+            <span class="work__name">Evolve Branding</span>
+            <span class="work__what">Lead generation and sales automation for a Vancouver branding and marketing agency.</span>
+            <span class="work__kind">Automation</span>
+          </li>
+          <li class="work__row">
+            <span class="work__n">05</span>
+            <span class="work__name">RL race driver</span>
+            <span class="work__what">A driving agent trained from scratch with reinforcement learning. See it above.</span>
+            <span class="work__kind">Model training</span>
+          </li>
         </ol>
       </div>
     </section>
 
-    <!-- ============ SECURITY ============ -->
-    <section class="plain plain--band" id="security">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Security</p>
-          <h2>Built for <span class="serif">sensitive work.</span></h2>
-          <p class="lede">Work like this often involves unreleased models and private data. We treat both accordingly.</p>
+    <!-- ============ OFFER ============ -->
+    <section class="offer" aria-labelledby="offer-title">
+      <div class="offer__glow" aria-hidden="true"></div>
+      <div class="wrap offer__grid">
+        <div>
+          <p class="label label--hot">The free consult</p>
+          <h2 id="offer-title" class="offer__title">Your first automation <span class="serif">is on us.</span></h2>
         </div>
-        <div class="plain__grid plain__grid--4">
-          <div class="plain__item reveal"><h3>NDA first</h3><p>We sign a mutual NDA before any data or details change hands.</p></div>
-          <div class="plain__item reveal"><h3>Need-to-know access</h3><p>Only the people working on your project can see your work.</p></div>
-          <div class="plain__item reveal"><h3>Never reused</h3><p>Your tasks and data are built for you alone and never shared with anyone else.</p></div>
-          <div class="plain__item reveal"><h3>Returned or deleted</h3><p>When a project ends, we return or delete your data as agreed in your contract.</p></div>
+        <div class="offer__copy">
+          <p>Book a consult and we'll map where AI can save your business time and money. Then we build one working automation for you, free. If we can build it in a day, it's yours to keep.</p>
+          <ol class="offer__steps">
+            <li><b>1</b>Tell us how the work gets done today.</li>
+            <li><b>2</b>We find the best first thing to automate.</li>
+            <li><b>3</b>We build it, and hand it over working.</li>
+          </ol>
+          <a href="#contact" class="btn btn--accent btn--lg magnetic">Claim your free build <span class="btn__arrow">→</span></a>
         </div>
       </div>
     </section>
 
-    <!-- ============ CLOSING ============ -->
-    <section class="final" id="contact">
-      <div class="container">
-        <h2>Tell us what your model needs <span class="serif">to get better at.</span></h2>
-        <p>We'll talk through what you need and propose a small pilot, so you can see our work first.</p>
-        <div class="book book--inline" id="book">
-          <noscript><p>Email us at <a href="mailto:hello@quavium.com?subject=Book%20a%20call">hello@quavium.com</a> to book a call.</p></noscript>
+    <!-- ============ INDUSTRIES ============ -->
+    <section class="fields" aria-labelledby="fields-title">
+      <div class="wrap">
+        <p class="label" id="fields-title">Built for the work in</p>
+        <p class="fields__list" data-fields>
+          <span>Manufacturing</span><span>Logistics</span><span>Healthcare</span><span>Finance</span><span>Insurance</span><span>Government</span><span>Defence</span><span>Legal</span><span>Real estate</span><span>Trades &amp; home services</span><span>Customer service</span><span>AI labs</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact__grid">
+        <div class="contact__copy">
+          <p class="label label--hot">Book a free consult</p>
+          <h2 id="contact-title" class="h2">Tell us what's <span class="serif">slowing you down.</span></h2>
+          <p>A short form, then a call with someone who builds these systems. We'll tell you honestly whether you need an automation, an agent or a model, and if it's none of them, we'll say that too.</p>
+          <ul class="contact__list">
+            <li><span class="mono">REPLY</span>Within one business day</li>
+            <li><span class="mono">EMAIL</span><a href="mailto:hello@quavium.com">hello@quavium.com</a></li>
+            <li><span class="mono">BASED</span>British Columbia, Canada. Working worldwide.</li>
+          </ul>
         </div>
-        <p class="final__alt">or email <a href="mailto:hello@quavium.com">hello@quavium.com</a></p>
+        <div class="book" id="book"></div>
       </div>
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section class="faq" id="faq">
-      <div class="container faq__grid">
-        <div class="section-head">
-          <p class="eyebrow">FAQ</p>
-          <h2>Common <span class="serif">questions.</span></h2>
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq__grid">
+        <div>
+          <p class="label">Questions</p>
+          <h2 id="faq-title" class="h2">Good to <span class="serif">know.</span></h2>
         </div>
         <div class="faq__list">
-          <details open><summary>What does Quavium do?</summary><p>We create expert data for training and testing AI: tasks that measure what a model can do, judgments of its answers, and reference solutions it can learn from.</p></details>
-          <details><summary>Who does the work?</summary><p>Vetted industry experts with real experience in the fields they write for. No crowds.</p></details>
-          <details><summary>How is pricing structured?</summary><p>It depends on the work. We usually price per task or per project, and agree on it with you before we start.</p></details>
-          <details><summary>How do we get started?</summary><p>Book a call. We'll talk through what you need and propose a small pilot so you can see our work first.</p></details>
-          <details><summary>How do you handle our data?</summary><p>Under NDA, seen only by the people on your project, never reused, and returned or deleted as agreed in your contract.</p></details>
+          <details><summary>Do we actually need a custom model?</summary><p>Often you don't, at least not yet. Most problems are solved by a good automation or agent. We only recommend training when the tests show the simpler options can't reach your accuracy, cost or speed targets.</p></details>
+          <details><summary>What does the free automation include?</summary><p>One working automation that we can build in about a day, chosen with you during the consult. It's yours to keep, with no obligation to work with us after.</p></details>
+          <details><summary>What's the difference between training and RAG?</summary><p>Retrieval (RAG) hands a model the right documents at the right time. Training changes how the model behaves: how it classifies, decides and formats. Many systems use both.</p></details>
+          <details><summary>We don't have much data. Can you still help?</summary><p>Yes. We can clean what you have, set up processes to collect more and come back when there's enough, or provide the data ourselves.</p></details>
+          <details><summary>Where does the model run?</summary><p>Wherever you need it: your cloud, your own servers, or a provider you choose. We can also keep an existing open model on your infrastructure if privacy is the main concern.</p></details>
+          <details><summary>Do you work with AI labs too?</summary><p>Yes. We design hard evaluation tasks, write expert judgments and reference solutions, and grade agent trajectories for teams building models.</p></details>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div>
-          <a href="#top" class="logo"><img src="assets/brand/quavium-logo-on-dark.svg" alt="Quavium" width="123" height="24" /></a>
-          <p class="footer__tag">Expert data for training and testing AI.</p>
-        </div>
-        <div class="footer__cols">
-          <div><h5>Company</h5><a href="#services">What we do</a><a href="#approach">How we work</a><a href="#security">Security</a><a href="#faq">FAQ</a></div>
-          <div><h5>Legal</h5><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
-          <div><h5>Contact</h5><a href="mailto:hello@quavium.com">hello@quavium.com</a></div>
-        </div>
+    <div class="wrap">
+      <p class="footer__big" aria-hidden="true">Quavium<span class="serif">AI</span></p>
+      <div class="footer__row">
+        <p class="footer__name"><b>Qua</b>, from <em>qualitas</em>, quality. <b>Vium</b>, from <em>via</em>, the way. Quality, with a path to get there.</p>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+        </nav>
       </div>
-      <div class="footer__word" aria-hidden="true">Quavium</div>
-      <div class="footer__bottom"><span>© <span data-year></span> Quavium AI. All rights reserved.</span><span><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></span></div>
+      <div class="footer__row footer__row--small">
+        <span>© <span data-year>2026</span> Quavium AI. British Columbia, Canada.</span>
+        <button class="chip" data-motion aria-pressed="false">Pause animations</button>
+      </div>
     </div>
   </footer>
 
-  <script src="script.js?v=28" defer></script>
+  <script src="script.js?v=40" defer></script>
 </body>
 </html>

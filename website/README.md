@@ -1,6 +1,6 @@
 # Quavium AI website
 
-Public website for **Quavium AI** (quavium.com), which designs hard tasks for frontier models, judges model responses and writes expert training data. The site is aimed at clients (AI teams) and built to win trust and book calls. Plain static HTML/CSS/JS, no build step. On Vercel, set the project Root Directory to `website`.
+Public website for **Quavium AI** (quavium.com), which builds automations, agentic workflows and custom-trained models. The site is aimed at businesses and AI teams and built to book free consults. Plain static HTML/CSS/JS, no build step. On Vercel, set the project Root Directory to `website`.
 
 ```
 index.html        the homepage
@@ -9,18 +9,18 @@ terms.html        terms of use (draft)
 styles.css        design system + layout
 script.js         interactions (no dependencies)
 assets/favicon.svg
+assets/media/      RL race-car clip + poster
 ```
 
 Run locally: `python3 -m http.server` and open http://localhost:8000.
 
 ## Purpose and content
 
-The site's job is to show that Quavium AI is a real, established company without naming the founders. Plain landing page, no examples, icons or card panels. Sections: hero with a subtle dot grid, belief statement that lights up as you scroll, what we do (four services), how we work (three principles and three engagement steps), security and confidentiality (four points), FAQ, closing call to action, footer. Plus `privacy.html` and `terms.html`.
+Quavium AI builds automations, agentic workflows and custom-trained models (SFT, RL) for businesses, plus data collection, evaluation sets and hard tasks for AI labs. The site leads with the "ladder": prompting and automation first, agents next, a trained model only when nothing simpler works. Sections: hero with a live reinforcement-learning simulation (a population of small neural-network drivers learning the track by neuroevolution, all in `script.js`), statement, the ladder (sticky scroll), six services, why train a model, proof (Andrew's RL race-car footage in `assets/media/`), four-step process with the data question, work built by the team, the free-automation offer, industries, contact form, FAQ, footer.
 
+Content rules (updated Dec 2026): demos, interactive visuals and team work examples are allowed. Keep numbers honest: anything illustrative is labelled as such. The free consult includes one automation the team can build in about a day.
 
-Rules: no names, backgrounds, stats, client logos, testimonials or made-up numbers, and nothing that implies existing clients. Keep copy general rather than spelling out process.
-
-**Book a call** is the only call to action. Every `[data-book]` button opens a pop-up enquiry form (built in `script.js`, styled under "Book a call pop-up" in `styles.css`) on every page. It asks for first and last name, work email, phone (optional), company, role, website (optional), what they need, field, start date, a description and how they heard about us, plus a consent box.
+**Book a free consult** is the main call to action. Every CTA scrolls to the enquiry form in `#contact` (built at the bottom of `script.js`). It asks for name, work email, company, phone (optional), what they're looking for and a short description, plus a consent box.
 
 Where submissions go is set in the `BOOKING` object near the bottom of `script.js`:
 - `ENDPOINT`: the Google Apps Script web app URL that saves each enquiry to a Google Sheet (and can email you). Setup steps are at the top of `scripts/booking-sheet.gs`. Until it is set, submitting shows an error asking people to email `hello@quavium.com`.
@@ -30,4 +30,4 @@ Before launch: have the privacy policy and terms reviewed, and add the legal com
 
 ## Brand
 
-Background `#07090a`, ink `#edefec`, accent `#8be36b`, secondary accents `#6be3d4` / `#e3d46b`. Fonts: Geist (UI), Geist Mono (labels), Instrument Serif italic (emphasis).
+Background `#08090b`, paper `#f1efe9`, accent apex orange `#ff5a1f` (`#ff8a4c` lighter), data blue `#7cc4ff`. Fonts: Bricolage Grotesque (display), Inter (body), JetBrains Mono (labels), Instrument Serif italic (emphasis).
