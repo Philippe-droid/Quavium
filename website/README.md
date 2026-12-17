@@ -31,3 +31,10 @@ Before launch: have the privacy policy and terms reviewed, and add the legal com
 ## Brand
 
 Background `#08090b`, paper `#f1efe9`, accent apex orange `#ff5a1f` (`#ff8a4c` lighter), data blue `#7cc4ff`. Fonts: Bricolage Grotesque (display), Inter (body), JetBrains Mono (labels), Instrument Serif italic (emphasis).
+
+## SEO and AI visibility
+
+- Service pages (one per service, each with Service, FAQPage and BreadcrumbList schema and the booking form pre-set to that service): `ai-automation/`, `ai-agents/`, `custom-models/`, `model-training/`. The home page links to each from its service row and the footer.
+- `robots.txt` allows every crawler, including AI crawlers, and points to `sitemap.xml`. Update `lastmod` in the sitemap when a page changes.
+- `llms.txt` is a plain-language summary for AI assistants. Keep it in step with the services and work on the site.
+- Every page has a unique title under 60 characters, a meta description under 155 and a canonical URL on https://quavium.com.

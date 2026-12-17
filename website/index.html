@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quavium AI | Custom model training and creation, agents and automation</title>
-  <meta name="description" content="Quavium AI builds automations and AI agents, and trains and creates custom models and tools for businesses. We start small, prove it works, and build exactly what your business needs. Free consults come with a working automation." />
+  <title>Custom AI Model Training, Agents &amp; Automation | Quavium AI</title>
+  <meta name="description" content="Quavium AI trains custom AI models and builds AI agents and automations for businesses in Vancouver, BC and worldwide. Your first automation is free." />
+  <link rel="canonical" href="https://quavium.com/" />
   <meta property="og:title" content="Quavium AI | Make AI do the job. Then make it yours." />
   <meta property="og:description" content="Automations, AI agents, and custom models and tools, built around how your business actually works." />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Quavium AI" />
   <meta property="og:url" content="https://quavium.com/" />
   <meta property="og:image" content="https://quavium.com/assets/og.png" />
   <meta property="og:image:width" content="1200" />
@@ -20,10 +22,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=40" />
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"Quavium AI","url":"https://quavium.com","email":"hello@quavium.com","areaServed":"Worldwide","address":{"@type":"PostalAddress","addressRegion":"BC","addressCountry":"CA"},"description":"Automation, AI agents, and model training and creation for businesses."}
-  </script>
+  <link rel="stylesheet" href="styles.css?v=41" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://quavium.com/#org", "name": "Quavium AI", "url": "https://quavium.com/", "logo": "https://quavium.com/assets/icon-512.png", "image": "https://quavium.com/assets/og.png", "email": "hello@quavium.com", "description": "Quavium AI trains and creates custom AI models and tools, and builds AI agents and automations for businesses and AI teams.", "address": {"@type": "PostalAddress", "addressRegion": "BC", "addressCountry": "CA"}, "areaServed": [{"@type": "City", "name": "Vancouver"}, {"@type": "AdministrativeArea", "name": "British Columbia"}, {"@type": "Country", "name": "Canada"}, "Worldwide"], "knowsAbout": ["Custom AI model training", "Fine-tuning", "Reinforcement learning", "Model distillation", "AI agents", "AI automation", "Self-hosted AI models", "Evaluation sets", "Data collection and cleaning", "Adversarial task design"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI automation", "url": "https://quavium.com/ai-automation/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI agent development", "url": "https://quavium.com/ai-agents/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Custom AI models and tools", "url": "https://quavium.com/custom-models/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Custom AI model training and fine-tuning", "url": "https://quavium.com/model-training/"}}]}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://quavium.com/#site", "name": "Quavium AI", "url": "https://quavium.com/", "publisher": {"@id": "https://quavium.com/#org"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do we actually need a custom model?", "acceptedAnswer": {"@type": "Answer", "text": "Often you don't, at least not yet. Most problems are solved by a good automation or agent. We only recommend training when the tests show the simpler options can't reach your accuracy, cost or speed targets."}}, {"@type": "Question", "name": "What does the free automation include?", "acceptedAnswer": {"@type": "Answer", "text": "One working automation that we can build in about a day, chosen with you during the consult. It's yours to keep, with no obligation to work with us after."}}, {"@type": "Question", "name": "What's the difference between training and RAG?", "acceptedAnswer": {"@type": "Answer", "text": "Retrieval (RAG) hands a model the right documents at the right time. Training changes how the model behaves: how it classifies, decides and formats. Many systems use both."}}, {"@type": "Question", "name": "We don't have much data. Can you still help?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We can clean what you have, set up processes to collect more and come back when there's enough, or provide the data ourselves."}}, {"@type": "Question", "name": "Where does the model run?", "acceptedAnswer": {"@type": "Answer", "text": "Wherever you need it: your cloud, your own servers, or a provider you choose. We can also keep an existing open model on your infrastructure if privacy is the main concern."}}, {"@type": "Question", "name": "Do you work with AI labs too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We design hard evaluation tasks, write expert judgments and reference solutions, and grade agent trajectories for teams building models."}}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -164,28 +166,28 @@
           <li class="svc__row">
             <button class="svc__top" type="button" aria-expanded="false"><span class="svc__n">01</span><span class="svc__t">Automation</span><span class="svc__tag">The way in</span><span class="svc__plus" aria-hidden="true"></span></button>
             <div class="svc__body"><div>
-              <p>The repetitive work that eats your team's week, handled. New enquiries captured and routed, follow-ups sent on time, reports written, records kept in sync across the tools you already pay for.</p>
+              <div><p>The repetitive work that eats your team's week, handled. New enquiries captured and routed, follow-ups sent on time, reports written, records kept in sync across the tools you already pay for.</p><a class="svc__more" href="ai-automation/">AI automation services →</a></div>
               <ul class="ticks"><li>Lead intake and routing</li><li>Follow-ups and reminders</li><li>Reporting and summaries</li><li>Data entry between systems</li></ul>
             </div></div>
           </li>
           <li class="svc__row">
             <button class="svc__top" type="button" aria-expanded="false"><span class="svc__n">02</span><span class="svc__t">Agentic workflows</span><span class="svc__tag">Multi-step</span><span class="svc__plus" aria-hidden="true"></span></button>
             <div class="svc__body"><div>
-              <p>Agents that read a request, look things up, make a decision and take the next step, across several tools. You set the rules and the limits. A person approves anything that leaves the building.</p>
+              <div><p>Agents that read a request, look things up, make a decision and take the next step, across several tools. You set the rules and the limits. A person approves anything that leaves the building.</p><a class="svc__more" href="ai-agents/">AI agent development →</a></div>
               <ul class="ticks"><li>Inbox and request handling</li><li>Research and qualification</li><li>Document processing</li><li>Human approval built in</li></ul>
             </div></div>
           </li>
           <li class="svc__row">
             <button class="svc__top" type="button" aria-expanded="false"><span class="svc__n">03</span><span class="svc__t">Custom models &amp; tools</span><span class="svc__tag">Own it</span><span class="svc__plus" aria-hidden="true"></span></button>
             <div class="svc__body"><div>
-              <p>Not every job needs training from scratch. We pick and adapt the right model for your task, host it on infrastructure you control, and build the custom tools that connect it to your work, so you're not at the mercy of someone else's API.</p>
+              <div><p>Not every job needs training from scratch. We pick and adapt the right model for your task, host it on infrastructure you control, and build the custom tools that connect it to your work, so you're not at the mercy of someone else's API.</p><a class="svc__more" href="custom-models/">Custom AI models and tools →</a></div>
               <ul class="ticks"><li>Model selection and adaptation</li><li>Self-hosted open models</li><li>Custom tools for your models and agents</li><li>Retrieval over your own data</li></ul>
             </div></div>
           </li>
           <li class="svc__row svc__row--apex">
             <button class="svc__top" type="button" aria-expanded="false"><span class="svc__n">04</span><span class="svc__t">Model training &amp; creation</span><span class="svc__tag svc__tag--hot">The summit</span><span class="svc__plus" aria-hidden="true"></span></button>
             <div class="svc__body"><div>
-              <p><b class="svc__sub">Training.</b> When general models can't hit the accuracy, cost or speed you need, we train one on your data: supervised fine-tuning to learn from your examples, reinforcement learning to learn from outcomes, distillation to make it small and fast.<br /><br /><b class="svc__sub">Creation.</b> We create new models designed for your problem, the kind no general model can match on your work.</p>
+              <div><p><b class="svc__sub">Training.</b> When general models can't hit the accuracy, cost or speed you need, we train one on your data: supervised fine-tuning to learn from your examples, reinforcement learning to learn from outcomes, distillation to make it small and fast.<br /><br /><b class="svc__sub">Creation.</b> We create new models designed for your problem, the kind no general model can match on your work.</p><a class="svc__more" href="model-training/">Custom model training and fine-tuning →</a></div>
               <ul class="ticks"><li>Supervised fine-tuning</li><li>Reinforcement learning</li><li>Distillation into small models</li><li>New model creation</li><li>Deployment on your infrastructure</li></ul>
             </div></div>
           </li>
@@ -453,7 +455,7 @@
       <div class="footer__row">
         <p class="footer__name"><b>Qua</b>, from <em>qualitas</em>, quality. <b>Vium</b>, from <em>via</em>, the way. Quality, with a path to get there.</p>
         <nav class="footer__links" aria-label="Footer">
-          <a href="#services">Services</a><a href="#process">Process</a><span class="footer__contact"><a href="#contact">Contact</a><a href="mailto:hello@quavium.com" class="footer__email">hello@quavium.com</a></span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+          <a href="ai-automation/">AI automation</a><a href="ai-agents/">AI agents</a><a href="custom-models/">Custom models</a><a href="model-training/">Model training</a><span class="footer__contact"><a href="#contact">Contact</a><a href="mailto:hello@quavium.com" class="footer__email">hello@quavium.com</a></span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
         </nav>
       </div>
       <div class="footer__row footer__row--small">
@@ -463,6 +465,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=40" defer></script>
+  <script src="script.js?v=41" defer></script>
 </body>
 </html>

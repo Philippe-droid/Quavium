@@ -33,7 +33,7 @@
   const secObs = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
-  links.forEach((a) => { const s = $(a.getAttribute("href")); s && secObs.observe(s); });
+  links.forEach((a) => { const h = a.getAttribute("href"); const s = h && h[0] === "#" && h.length > 1 ? $(h) : null; s && secObs.observe(s); });
 
   /* ---------- reveals ---------- */
   requestAnimationFrame(() => { const h = $(".hero"); h && h.classList.add("is-in"); });
@@ -418,6 +418,7 @@
     </form>`;
 
   const form = host.querySelector("form"), err = host.querySelector(".book__err");
+  if (host.dataset.interest) { const sel = form.querySelector('select[name="interest"]'); if (sel) sel.value = host.dataset.interest; }
   const stepForm = host.querySelector('[data-step="form"]'), stepDone = host.querySelector('[data-step="done"]');
   form.addEventListener("input", (e) => e.target.classList.remove("invalid"));
   form.addEventListener("submit", async (e) => {

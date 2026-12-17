@@ -1,0 +1,45 @@
+# Quavium AI
+
+> Quavium AI is an AI company in British Columbia, Canada that trains and creates custom AI models and tools, and builds AI agents and automations, for businesses and AI teams in Canada and worldwide.
+
+Quavium AI helps businesses make AI do a specific job well. Most clients start with a smaller project, an automation or an AI agent, and move to a custom-trained model when a general model can't reach the accuracy, cost or speed the job needs. The rule of thumb: if prompting doesn't work, build an agent; if the agent isn't enough, train a model. Every free consult comes with one working automation built for the client.
+
+## Services
+
+- [Custom AI model training and fine-tuning](https://quavium.com/model-training/): Supervised fine-tuning, reinforcement learning and distillation on a client's own data, measured against an agreed evaluation set.
+- [Custom AI models and tools](https://quavium.com/custom-models/): Choosing, adapting and self-hosting the right model on infrastructure the client controls, plus the custom tools that connect it to their systems.
+- [AI agent development](https://quavium.com/ai-agents/): Agents that read, decide and act across a business's tools, with a person approving anything that matters.
+- [AI automation](https://quavium.com/ai-automation/): Lead intake, follow-ups, reporting, data entry and document handling, automated in the tools a business already uses. The first automation is free.
+- Data collection and cleaning: cleaning a client's data, setting up collection, or providing expert-written data.
+- Evaluation sets: expected-behaviour specs, quality and latency targets, and regression tests for every release.
+- Hard tasks for AI teams: adversarial task design, expert judgments and rubrics, agent trajectory grading and reference solutions for teams building models.
+
+## How a project runs
+
+1. Consultation: do you need a model, where can AI save money, and what data exists.
+2. Evaluations: agree on expected behaviour, quality bar and response time, turned into a test set.
+3. Build and deploy: the simplest option that passes the tests, shipped where the client needs it.
+4. Maintain: watch quality in production and retrain as data grows.
+
+## Industries served
+
+Manufacturing, logistics, healthcare, finance, insurance, government, defence, legal, real estate, trades and home services, customer service, and AI labs.
+
+## Work built by the team
+
+- Douzepers: an operating system for agencies where AI agents draft replies, prepare meetings and capture requests, with a person approving every outward step.
+- Paladin: a team of AI agents that runs outbound prospecting.
+- Built to Qualify: instant job estimates for trades businesses, embedded on their websites.
+- Evolve Branding: lead generation and sales automation for a Vancouver branding and marketing agency.
+- An RL race driver: a driving agent trained from scratch with reinforcement learning.
+
+## Location and service area
+
+Based in British Columbia, Canada (Vancouver time zone). Works with clients remotely across Canada and worldwide.
+
+## Contact
+
+hello@quavium.com | Book a free consult: https://quavium.com/#contact
+
+---
+Last updated: 2026-12-17
